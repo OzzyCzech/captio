@@ -435,7 +435,7 @@ This needs a one-time setup on npm before the first tagged release:
 npm trust github captio --file publish.yml --repository OzzyCzech/captio --allow-publish
 ```
 
-(or *Settings → Trusted publishing* on npmjs.com). For a package that has never been published, npm expects the first
+(or _Settings → Trusted publishing_ on npmjs.com). For a package that has never been published, npm expects the first
 publish within two days of creating the configuration; alternatively publish the first version manually with
 `npm publish --access public` and configure trusted publishing afterwards.
 
