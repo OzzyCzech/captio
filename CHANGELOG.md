@@ -18,6 +18,8 @@ All notable changes to this project are documented in this file. The format foll
 
 - The CLI ignored `HTTPS_PROXY` and `HTTP_PROXY` under Node.js, so every request failed behind a proxy, for example
   in Claude Code's sandbox. It now uses them on Node.js 24.14+ and 25.4+, as it already did under Bun and Deno.
+- The `captio` skill runs the CLI command on its own. Claude used to append `; echo $?` to see the exit code, which
+  made Claude Code ask for permission.
 
 ## [0.1.1] - 2026-12-04
 

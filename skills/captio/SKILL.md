@@ -20,7 +20,8 @@ Run the Captio CLI through npx, always with `@latest` (YouTube changes often and
 npx -y @ozzyczech/captio@latest "<url-or-id>" --format markdown
 ```
 
-Quote the URL. Video IDs (11 characters) work too.
+Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
+redirects: the Bash tool already reports a non-zero exit code, and a longer command needs the user's permission.
 
 ## Pick the output
 

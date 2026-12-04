@@ -19,6 +19,7 @@ bun run test           # tsc --noEmit + unit tests – must pass before every co
 bun run format         # Biome format + lint (CI runs `biome ci`)
 bun run test:smoke     # npm pack → install → run under Node.js, Bun, Deno + bin check
 bun run test:live      # live YouTube tests – manual only, never in CI
+bun run test:skill     # skill evals (claude plugin eval) – manual only, live YouTube, costs API usage
 bun run build          # tsc → dist/ (ESM + .d.ts)
 bun run compile:all    # standalone binaries for all targets → dist/bin/
 bun run dev -- "URL"   # run the CLI from source
@@ -46,6 +47,7 @@ src/
 
 .claude-plugin/           Claude Code plugin and marketplace manifests (plugin version synced from package.json)
 skills/captio/SKILL.md    agent skill: runs the CLI via `npx -y @ozzyczech/captio@latest`
+evals/                    `claude plugin eval` cases for the skill (prompt.md + graders/*.md per case)
 brand/                    icon.svg (master) and icon.png (1024 px render, the plugin icon)
 ```
 
@@ -76,6 +78,11 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/captio/SKILL.md`.
   Biome skips that file because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
   the `plugin.json` version, so skill changes reach users with the next release.
+- **Skill evals.** `evals/` holds `claude plugin eval` cases: when the skill triggers (and when it must not) and how
+  it behaves (timestamps for quotes, no `--translate`, missing captions). Run `bun run test:skill` after changing
+  `SKILL.md`, especially its `description`; try one case first with `-- --case <name> --runs 1`. Each case runs
+  3 times with and without the plugin; a full run costs a few dollars of API usage. The cases run the published CLI
+  (`@latest`) against live YouTube, so they are manual only, never in CI. Results go to `evals/results/` (ignored).
 - **Brand.** `brand/icon.svg` is the master. After changing it, re-render the PNG (the plugin icon must be a PNG):
   `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars
   --default-background-color=00000000 --window-size=1024,1024 --screenshot="$PWD/brand/icon.png" "file://$PWD/brand/icon.svg"`.

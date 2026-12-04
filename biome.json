@@ -11,7 +11,8 @@
 			"!**/dist/**/*.*",
 			"!**/package.json",
 			"!**/tests/fixtures/**/*.*",
-			"!**/skills/**/SKILL.md"
+			"!**/skills/**/SKILL.md",
+			"!**/evals/**/*.*"
 		]
 	},
 	"formatter": {

@@ -59,6 +59,7 @@
 		"test": "tsc --noEmit && bun test tests/unit",
 		"test:live": "CAPTIO_LIVE=1 bun test tests/integration",
 		"test:smoke": "bun scripts/smoke.ts",
+		"test:skill": "claude plugin eval . --no-publish --allow-tools 'Bash(npx -y @ozzyczech/captio@latest:*)' 'WebFetch(domain:registry.npmjs.org)' 'WebFetch(domain:www.youtube.com)'",
 		"format": "biome check --write .",
 		"format:check": "biome check .",
 		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json"
