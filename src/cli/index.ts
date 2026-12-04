@@ -4,8 +4,16 @@
  * All runtime-specific code lives here; it uses Node.js APIs that Bun and Deno also provide.
  */
 import { writeFile } from "node:fs/promises";
+import http from "node:http";
 import process from "node:process";
 import { EXIT, run } from "./run.js";
+
+// Node.js's fetch ignores HTTP_PROXY and HTTPS_PROXY unless told otherwise (Bun and Deno honor them),
+// so behind a proxy, such as Claude Code's sandbox, every request would fail. Node.js versions
+// without setGlobalProxyFromEnv need NODE_USE_ENV_PROXY=1 instead.
+if (["HTTPS_PROXY", "https_proxy", "HTTP_PROXY", "http_proxy"].some((name) => process.env[name])) {
+	http.setGlobalProxyFromEnv?.();
+}
 
 const controller = new AbortController();
 process.once("SIGINT", () => {

@@ -7,6 +7,7 @@
  * Runtimes that are not installed are skipped unless CI is set.
  */
 import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { type AddressInfo, createServer } from "node:net";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -14,6 +15,8 @@ import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
 const dir = mkdtempSync(join(tmpdir(), "captio-smoke-"));
+const PROXY_SUPPORT =
+	"process.exit(typeof require('node:http').setGlobalProxyFromEnv === 'function' ? 0 : 1)";
 
 interface Packed {
 	filename: string;
@@ -89,6 +92,41 @@ try {
 	if (printed !== version)
 		throw new Error(`captio --version printed "${printed}", expected "${version}"`);
 	console.log(`✓ bin: captio --version → ${printed}`);
+
+	if (Bun.spawnSync(["node", "-e", PROXY_SUPPORT]).exitCode === 0) {
+		const seen = await requestsThroughProxy(bin);
+		if (!seen.some((line) => line.startsWith("CONNECT www.youtube.com:443 "))) {
+			throw new Error(`captio ignored HTTPS_PROXY; the proxy saw: ${seen.join(", ") || "nothing"}`);
+		}
+		console.log("✓ bin: requests go through HTTPS_PROXY");
+	} else {
+		console.log("- bin: proxy check skipped, this Node.js has no http.setGlobalProxyFromEnv");
+	}
 } finally {
 	rmSync(dir, { recursive: true, force: true });
+}
+
+/**
+ * Runs the bin behind a local proxy that refuses every request and returns the request lines it saw.
+ * Nothing reaches YouTube.
+ */
+async function requestsThroughProxy(bin: string): Promise<string[]> {
+	const seen: string[] = [];
+	const proxy = createServer((socket) => {
+		socket.once("data", (data) => {
+			seen.push(data.toString().split("\r\n")[0] ?? "");
+			socket.end("HTTP/1.1 403 Forbidden\r\n\r\n");
+		});
+	});
+	await new Promise<void>((resolve) => proxy.listen(0, "127.0.0.1", resolve));
+	const url = `http://127.0.0.1:${(proxy.address() as AddressInfo).port}`;
+	const child = Bun.spawn([bin, "jNQXAC9IVRw", "--timeout", "10"], {
+		cwd: dir,
+		env: { ...process.env, HTTPS_PROXY: url, https_proxy: url, NO_PROXY: "", no_proxy: "" },
+		stdout: "ignore",
+		stderr: "ignore",
+	});
+	await child.exited;
+	proxy.close();
+	return seen;
 }

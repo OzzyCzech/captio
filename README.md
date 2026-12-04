@@ -468,6 +468,8 @@ CLI entry point.
 - **IP blocking.** YouTube often blocks cloud and datacenter IPs (`IP_BLOCKED`, `RATE_LIMITED`). Captio does not
   bypass CAPTCHAs or bot checks and does not rotate IPs. A custom `fetch` can route requests through a proxy you are
   allowed to use.
+- **Proxies.** The CLI honors `HTTPS_PROXY`, `HTTP_PROXY` and `NO_PROXY` under Bun, Deno and Node.js 24.14+ or
+  25.4+. On older Node.js versions, also set `NODE_USE_ENV_PROXY=1`. The library uses whatever `fetch` you give it.
 - **Machine translation is currently refused.** As of December 2026, YouTube answers anonymous requests for
   auto-translated captions with HTTP 429, while the original captions download fine (also reported upstream in
   [youtube-transcript-api#572](https://github.com/jdepoix/youtube-transcript-api/issues/572)). Captio reports this as

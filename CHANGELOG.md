@@ -14,6 +14,11 @@ All notable changes to this project are documented in this file. The format foll
   `VideoMetadata.chapters`, chapter headings in Markdown (`--no-chapters` or `chapters: false` to turn them off) and
   a chapter list in `--metadata`.
 
+### Fixed
+
+- The CLI ignored `HTTPS_PROXY` and `HTTP_PROXY` under Node.js, so every request failed behind a proxy, for example
+  in Claude Code's sandbox. It now uses them on Node.js 24.14+ and 25.4+, as it already did under Bun and Deno.
+
 ## [0.1.1] - 2026-12-04
 
 ### Fixed
