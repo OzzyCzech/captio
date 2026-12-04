@@ -90,6 +90,17 @@ describe("getTranscript", () => {
 		expect(calls[5]?.url.searchParams.get("lang")).toBe("ja");
 	});
 
+	test("picks the original language of auto-dubbed videos", async () => {
+		const { fetch, calls } = youtube({ player: fixture("player-dubbed.json") });
+		const transcript = await getTranscript("dt3hHcPEEFQ", { fetch });
+		expect(calls[2]?.url.searchParams.get("lang")).toBe("en-US");
+		expect(transcript).toMatchObject({
+			languageCode: "en-US",
+			language: "English (United States)",
+			isGenerated: false,
+		});
+	});
+
 	test("requests and labels machine translations", async () => {
 		const { fetch, calls } = youtube({ player: fixture("player-multi.json") });
 		const transcript = await getTranscript("dQw4w9WgXcQ", { fetch, translateTo: "fr" });

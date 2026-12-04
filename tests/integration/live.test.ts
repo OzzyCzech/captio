@@ -4,7 +4,7 @@
  *
  *   bun run test:live
  *
- * They make about 20 requests in total. Do not run them in CI: datacenter IPs are often
+ * They make about 25 requests in total. Do not run them in CI: datacenter IPs are often
  * blocked by YouTube, which would make the results meaningless.
  */
 import { describe, expect, test } from "bun:test";
@@ -59,6 +59,16 @@ describe.skipIf(!live)("live YouTube", () => {
 			expect(transcript.isGenerated).toBe(false);
 			const german = await getTranscript(MUSIC, { languages: ["de"] });
 			expect(german.languageCode).toBe("de-DE");
+		},
+		timeout,
+	);
+
+	test(
+		"original language of an auto-dubbed video",
+		async () => {
+			// Auto-dubbed into ~20 languages, each with its own automatic captions.
+			const transcript = await getTranscript("https://www.youtube.com/watch?v=dt3hHcPEEFQ");
+			expect(transcript.languageCode).toBe("en-US");
 		},
 		timeout,
 	);

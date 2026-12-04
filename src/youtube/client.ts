@@ -19,6 +19,7 @@ export interface PlayerResponse {
 	playabilityStatus?: PlayabilityStatus;
 	videoDetails?: Record<string, unknown>;
 	captions?: { playerCaptionsTracklistRenderer?: unknown };
+	streamingData?: unknown;
 	[key: string]: unknown;
 }
 

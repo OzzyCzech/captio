@@ -81,8 +81,36 @@ describe("originalLanguage", () => {
 		expect(originalLanguage(extractCaptions(player("player-cs.json"), "x"))).toBe("cs");
 	});
 
-	test("falls back to YouTube's default track", () => {
-		expect(originalLanguage(extractCaptions(player("player-zoo.json"), "x"))).toBe("en");
+	test("uses the original audio track of auto-dubbed videos", () => {
+		// Every dub has its own automatic captions; the first one is Arabic.
+		const info = extractCaptions(player("player-dubbed.json"), "dt3hHcPEEFQ");
+		expect(info.tracks[0]?.languageCode).toBe("ar");
+		expect(info.audioLanguage).toBe("en-US");
+		expect(originalLanguage(info)).toBe("en-US");
+	});
+
+	test("falls back to the default audio track without streaming data", () => {
+		const data = player("player-dubbed.json");
+		delete data.streamingData;
+		expect(originalLanguage(extractCaptions(data, "x"))).toBe("en-US");
+	});
+
+	test("does not guess from several automatic tracks", () => {
+		const data = player("player-dubbed.json");
+		delete data.streamingData;
+		const renderer = data.captions?.playerCaptionsTracklistRenderer as { audioTracks: object[] };
+		renderer.audioTracks = renderer.audioTracks.map((track) => ({
+			...track,
+			audioTrackId: undefined,
+		}));
+		expect(originalLanguage(extractCaptions(data, "x"))).toBeUndefined();
+	});
+
+	test("does not treat YouTube's default track as the original language", () => {
+		// The default caption track follows the interface language, not the video.
+		const info = extractCaptions(player("player-zoo.json"), "x");
+		expect(info.defaultTrackIndex).toBe(0);
+		expect(originalLanguage(info)).toBeUndefined();
 	});
 
 	test("is unknown when there is nothing to go by", () => {

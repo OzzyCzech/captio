@@ -11,6 +11,8 @@ import { fixture } from "../helpers.js";
 
 const multi = extractCaptions(JSON.parse(fixture("player-multi.json")), "dQw4w9WgXcQ");
 const czech = extractCaptions(JSON.parse(fixture("player-cs.json")), "2iIjSufmnnA");
+const dubbed = extractCaptions(JSON.parse(fixture("player-dubbed.json")), "dt3hHcPEEFQ");
+const zoo = extractCaptions(JSON.parse(fixture("player-zoo.json")), "jNQXAC9IVRw");
 
 function track(languageCode: string, isGenerated = false, isTranslatable = true): CaptionTrack {
 	return {
@@ -48,6 +50,16 @@ describe("selectTrack", () => {
 
 	test("defaults to automatic captions when they are the only ones", () => {
 		expect(pick(czech)).toBe("cs:asr");
+	});
+
+	test("defaults to the original language of auto-dubbed videos", () => {
+		expect(pick(dubbed)).toBe("en-US:manual");
+		expect(pick(dubbed, { generatedOnly: true })).toBe("en:asr");
+		expect(pick(dubbed, { languages: ["ja"], generatedOnly: true })).toBe("ja:asr");
+	});
+
+	test("defaults to YouTube's default track when the original language is unknown", () => {
+		expect(pick(zoo)).toBe("en:manual");
 	});
 
 	test("preferGenerated and generatedOnly pick automatic captions", () => {

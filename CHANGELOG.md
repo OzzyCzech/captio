@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Fixed
+
+- Auto-dubbed videos returned the first (alphabetical) language instead of the original one. YouTube adds automatic
+  captions for every dub, so the original language now comes from the original audio track.
+
+## [0.1.0] - 2026-12-04
+
+Published as `@ozzyczech/captio`; npm rejected the unscoped name.
+
 ### Added
 
 - `getTranscript`, `getText`, `listTranscripts`, `getVideoMetadata`, `formatTranscript` and `parseVideoId`.
@@ -18,4 +27,5 @@ All notable changes to this project are documented in this file. The format foll
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/captio/commits/main
+[Unreleased]: https://github.com/OzzyCzech/captio/compare/e71bf8f...HEAD
+[0.1.0]: https://www.npmjs.com/package/@ozzyczech/captio/v/0.1.0

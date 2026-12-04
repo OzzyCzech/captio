@@ -16,8 +16,13 @@ export interface TranslationLanguage {
 export interface CaptionInfo {
 	tracks: CaptionTrack[];
 	translationLanguages: TranslationLanguage[];
-	/** Index of the track YouTube would show by default, if it says so. */
+	/**
+	 * Index of the track YouTube would show by default. It follows the interface language
+	 * (`hl`), so it says nothing about the language of the video.
+	 */
 	defaultTrackIndex?: number;
+	/** Language of the original audio, for videos with several audio tracks (dubbing). */
+	audioLanguage?: string;
 }
 
 /** Extracts caption tracks from a player response. Returns no tracks when captions are off. */
@@ -71,19 +76,54 @@ export function extractCaptions(player: PlayerResponse, videoId: string): Captio
 	if (isRecord(audioTrack) && typeof audioTrack.defaultCaptionTrackIndex === "number") {
 		info.defaultTrackIndex = audioTrack.defaultCaptionTrackIndex;
 	}
+	const audioLanguage =
+		originalAudioLanguage(player.streamingData) ??
+		(isRecord(audioTrack) ? audioTrackLanguage(audioTrack.audioTrackId) : undefined);
+	if (audioLanguage !== undefined) info.audioLanguage = audioLanguage;
 	return info;
 }
 
 /**
- * The video's spoken language: the language of the automatic captions, which YouTube
- * generates from the audio. Falls back to YouTube's default track.
+ * The video's original (spoken) language, or undefined when YouTube gives no reliable hint.
+ *
+ * 1. Videos with several audio tracks (dubbing): the original audio track.
+ * 2. Otherwise the language of the automatic captions, which YouTube generates from the
+ *    audio. Auto-dubbed videos have automatic captions for every dub, so this only counts
+ *    when there is exactly one automatic track.
+ * 3. A video with a single caption track.
  */
 export function originalLanguage(info: CaptionInfo): string | undefined {
-	const generated = info.tracks.find((track) => track.isGenerated);
-	if (generated) return generated.languageCode;
-	if (info.defaultTrackIndex !== undefined)
-		return info.tracks[info.defaultTrackIndex]?.languageCode;
+	if (info.audioLanguage !== undefined) return info.audioLanguage;
+	const generated = info.tracks.filter((track) => track.isGenerated);
+	if (generated.length === 1) return generated[0]?.languageCode;
 	return info.tracks.length === 1 ? info.tracks[0]?.languageCode : undefined;
+}
+
+/**
+ * Finds the original audio track among the streaming formats: auto-dubbed tracks are
+ * flagged with `isAutoDubbed`. (`audioIsDefault` follows the interface language, so it
+ * would point to a dub.)
+ */
+function originalAudioLanguage(streamingData: unknown): string | undefined {
+	const formats =
+		isRecord(streamingData) && Array.isArray(streamingData.adaptiveFormats)
+			? streamingData.adaptiveFormats
+			: [];
+	const originals = new Set<string>();
+	for (const format of formats) {
+		const track = isRecord(format) ? format.audioTrack : undefined;
+		if (isRecord(track) && typeof track.id === "string" && track.isAutoDubbed !== true) {
+			originals.add(track.id);
+		}
+	}
+	return originals.size === 1 ? audioTrackLanguage([...originals][0]) : undefined;
+}
+
+/** Audio track IDs look like "en-US.4": a language code and a variant number. */
+function audioTrackLanguage(id: unknown): string | undefined {
+	if (typeof id !== "string") return undefined;
+	const language = id.split(".")[0] ?? "";
+	return /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/i.test(language) ? language : undefined;
 }
 
 /**

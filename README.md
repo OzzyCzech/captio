@@ -325,9 +325,10 @@ themselves and automatic captions overlap all the time.
 
 ## 🌍 Language selection
 
-1. **No `languages`** – the video's original (spoken) language, taken from YouTube's automatic captions, which are
-   always generated from the audio. Manual captions in that language win over automatic ones. If the original language
-   cannot be determined, YouTube's default track is used.
+1. **No `languages`** – the video's original (spoken) language. For videos with several audio tracks (dubbing) it is
+   the original audio track; otherwise the language of YouTube's automatic captions, which are generated from the
+   audio. Manual captions in that language win over automatic ones. If the original language cannot be determined,
+   YouTube's default track is used (it follows the interface language, which Captio sets to English).
 2. **`languages: ['cs', 'en']`** – tried in order; the first language with any captions wins. Within one language,
    manual captions win unless `preferGenerated` is set.
 3. **Regional variants** – `de` matches `de-DE`, `pt` matches `pt-BR`, and `en-US` matches `en`. Exact matches win;
@@ -399,7 +400,7 @@ CLI entry point.
 Verified on 2026-12-04 from a residential connection, using Captio itself (Bun live tests and the built CLI on Node.js):
 
 - Manual captions in the original language, automatic captions, explicit languages and regional fallback (`de` →
-  `de-DE`), Czech videos with automatic captions only, track listing, metadata, text/Markdown/JSON/SRT/WebVTT output,
+  `de-DE`), Czech videos with automatic captions only, auto-dubbed videos, track listing, metadata, text/Markdown/JSON/SRT/WebVTT output,
   stdin input, pipes closing early, timeout and Ctrl+C handling.
 - Machine translation: refused with HTTP 429 and reported as `TRANSLATION_NOT_AVAILABLE`.
 
