@@ -111,5 +111,6 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 
 `npm version <patch|minor|major>` (syncs `src/version.ts` and `.claude-plugin/plugin.json`) → `git push --follow-tags`. The tag triggers
 `.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token),
-GitHub Release with archives and `SHA256SUMS`. Trusted publishing must be configured on npm once (see README).
+GitHub Release with archives and `SHA256SUMS`, then the Homebrew formula (`scripts/homebrew-formula.ts`) pushed to
+`OzzyCzech/homebrew-tap` with the `HOMEBREW_TAP_DEPLOY_KEY` deploy key. Trusted publishing must be configured on npm once (see README).
 Never publish or push tags unless the maintainer asks.

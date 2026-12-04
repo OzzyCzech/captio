@@ -10,6 +10,8 @@ All notable changes to this project are documented in this file. The format foll
 - Claude Code plugin with a `captio` skill: Claude fetches transcripts through the CLI when you share a YouTube link
   (`/plugin marketplace add OzzyCzech/captio`, then `/plugin install captio@captio`).
 - Captio icon in `brand/`, used in the README and as the Claude Code plugin icon.
+- Homebrew tap for the standalone executable on macOS and Linux: `brew install ozzyczech/tap/captio`. Each release
+  updates the formula.
 - Chapters from the video description, by YouTube's rules (first at 0:00, at least three, each at least 10 seconds):
   `VideoMetadata.chapters`, chapter headings in Markdown (`--no-chapters` or `chapters: false` to turn them off) and
   a chapter list in `--metadata`.

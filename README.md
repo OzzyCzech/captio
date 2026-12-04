@@ -65,7 +65,14 @@ npx @ozzyczech/captio "https://youtu.be/jNQXAC9IVRw"
 bunx @ozzyczech/captio "https://youtu.be/jNQXAC9IVRw"
 ```
 
-Standalone executables (no Node.js or Bun required) for macOS, Linux and Windows are attached to each
+On macOS and Linux, install the standalone executable (no Node.js or Bun required) with
+[Homebrew](https://brew.sh):
+
+```bash
+brew install ozzyczech/tap/captio
+```
+
+Standalone executables for macOS, Linux and Windows are also attached to each
 [GitHub Release](https://github.com/OzzyCzech/captio/releases).
 
 ## 🚀 Quick start
@@ -530,7 +537,11 @@ npm trust github @ozzyczech/captio --file publish.yml --repository OzzyCzech/cap
 publish within two days of creating the configuration; alternatively publish the first version manually with
 `npm publish --access public` and configure trusted publishing afterwards.
 
-The release archives contain a single `captio` binary each, plus `SHA256SUMS`, ready for a Homebrew tap.
+The release archives contain a single `captio` binary each, plus `SHA256SUMS`. The workflow then renders the Homebrew
+formula from them (`scripts/homebrew-formula.ts`) and pushes it to the tap
+[OzzyCzech/homebrew-tap](https://github.com/OzzyCzech/homebrew-tap). That needs a deploy key with write access on the
+tap whose private key is the `HOMEBREW_TAP_DEPLOY_KEY` secret of this repository; without the secret, the step only
+warns.
 
 The Claude Code plugin needs no separate publishing: Claude Code installs it straight from this repository's default
 branch. People who already have it installed get skill changes only when the version in `.claude-plugin/plugin.json`
