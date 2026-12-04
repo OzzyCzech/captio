@@ -359,7 +359,9 @@ whenever you share a YouTube link and ask about the video, or when you run `/cap
 /plugin install captio@captio
 ```
 
-The skill runs `npx -y @ozzyczech/captio@latest`, so it needs Node.js but no separate install. Other agents that
+Claude Code 2.1.275 or later does both in one step: `/plugin install captio --marketplace OzzyCzech/captio`.
+
+The skill runs `npx -y @ozzyczech/captio@latest`, so it needs Node.js 22 or later but no separate install. Other agents that
 support skills in the `SKILL.md` format can use [`skills/captio/SKILL.md`](skills/captio/SKILL.md) as it is.
 
 ### Other agents

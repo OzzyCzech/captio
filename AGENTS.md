@@ -72,7 +72,8 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 - **Errors** are always `CaptioError` with a `CaptioErrorCode`; keep `cause`, `videoId`, `status` where known.
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
 - **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/captio/SKILL.md`.
-  Biome skips that file because its formatter breaks the YAML frontmatter.
+  Biome skips that file because its formatter breaks the YAML frontmatter. Claude Code caches installed plugins by
+  the `plugin.json` version, so skill changes reach users with the next release.
 - **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the README section
   on live verification when you re-verify.
 
