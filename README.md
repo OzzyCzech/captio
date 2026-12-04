@@ -1,8 +1,8 @@
 # 🎬 Captio
 
-[![NPM Downloads](https://img.shields.io/npm/dm/captio?style=for-the-badge)](https://www.npmjs.com/package/captio)
-[![NPM Version](https://img.shields.io/npm/v/captio?style=for-the-badge)](https://www.npmjs.com/package/captio)
-[![NPM License](https://img.shields.io/npm/l/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/blob/main/LICENSE)
+[![NPM Downloads](https://img.shields.io/npm/dm/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
+[![NPM Version](https://img.shields.io/npm/v/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
+[![NPM License](https://img.shields.io/npm/l/@ozzyczech/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/blob/main/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/OzzyCzech/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/commits/main)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/OzzyCzech/captio/main.yml?style=for-the-badge)](https://github.com/OzzyCzech/captio/actions)
 
@@ -31,26 +31,32 @@ captions on YouTube, there is nothing to retrieve.
 ## 📦 Installation
 
 ```bash
-npm install captio
+npm install @ozzyczech/captio
 ```
 
 ```bash
-yarn add captio
+yarn add @ozzyczech/captio
 ```
 
 ```bash
-pnpm add captio
+pnpm add @ozzyczech/captio
 ```
 
 ```bash
-bun add captio
+bun add @ozzyczech/captio
 ```
 
-Run the CLI without installing it:
+Install the `captio` command globally:
 
 ```bash
-npx captio "https://youtu.be/jNQXAC9IVRw"
-bunx captio "https://youtu.be/jNQXAC9IVRw"
+npm install --global @ozzyczech/captio
+```
+
+Or run it without installing:
+
+```bash
+npx @ozzyczech/captio "https://youtu.be/jNQXAC9IVRw"
+bunx @ozzyczech/captio "https://youtu.be/jNQXAC9IVRw"
 ```
 
 Standalone executables (no Node.js or Bun required) for macOS, Linux and Windows are attached to each
@@ -68,7 +74,7 @@ really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty 
 ```
 
 ```typescript
-import { getText } from "captio";
+import { getText } from "@ozzyczech/captio";
 
 const text = await getText("https://youtu.be/jNQXAC9IVRw");
 ```
@@ -144,7 +150,7 @@ import {
 	getVideoMetadata,
 	formatTranscript,
 	parseVideoId,
-} from "captio";
+} from "@ozzyczech/captio";
 
 // Transcript with structured segments, in Czech or else English
 const transcript = await getTranscript(url, { languages: ["cs", "en"] });
@@ -251,7 +257,7 @@ Fields YouTube does not report are left out, never guessed.
 Every failure is a `CaptioError` with a machine-readable `code`:
 
 ```typescript
-import { getTranscript, isCaptioError } from "captio";
+import { getTranscript, isCaptioError } from "@ozzyczech/captio";
 
 try {
 	await getTranscript(url, { languages: ["cs"] });
@@ -346,7 +352,7 @@ Agents with shell access can call the CLI directly; exit codes and `[ERROR_CODE]
 easy to handle. In your own agent or tool server, use the library:
 
 ```typescript
-import { formatTranscript, getTranscript, isCaptioError } from "captio";
+import { formatTranscript, getTranscript, isCaptioError } from "@ozzyczech/captio";
 
 export async function youtubeTranscriptTool({ url, language }: { url: string; language?: string }) {
 	try {
@@ -432,7 +438,7 @@ The release workflow publishes with npm provenance through
 This needs a one-time setup on npm before the first tagged release:
 
 ```bash
-npm trust github captio --file publish.yml --repository OzzyCzech/captio --allow-publish
+npm trust github @ozzyczech/captio --file publish.yml --repository OzzyCzech/captio --allow-publish
 ```
 
 (or _Settings → Trusted publishing_ on npmjs.com). For a package that has never been published, npm expects the first

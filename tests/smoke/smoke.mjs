@@ -8,7 +8,7 @@ import {
 	parseVideoId,
 	TRANSCRIPT_FORMATS,
 	VERSION,
-} from "captio";
+} from "@ozzyczech/captio";
 
 const runtime = globalThis.Deno ? "deno" : globalThis.Bun ? "bun" : "node";
 

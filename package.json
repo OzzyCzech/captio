@@ -1,5 +1,5 @@
 {
-	"name": "captio",
+	"name": "@ozzyczech/captio",
 	"version": "0.1.0",
 	"description": "Video transcripts for humans and AI agents. Fetch existing YouTube captions as text, Markdown, JSON, SRT or WebVTT.",
 	"repository": {
