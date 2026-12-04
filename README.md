@@ -24,7 +24,7 @@ captions on YouTube, there is nothing to retrieve.
 - **🌍 Predictable language selection** – original language by default, ordered preferences, manual vs. automatic captions
 - **🧹 Clean text** – HTML entities decoded, formatting tags removed, whitespace normalized, duplicated cues merged
 - **🛑 Typed errors** – machine-readable error codes for every failure, with actionable messages
-- **🔒 Safe for servers** – only ever requests `www.youtube.com` URLs built from a validated video ID
+- **🔒 Safe for servers** – never fetches user-supplied URLs; requests are built from a validated video ID
 - **🚀 Zero dependencies** – native `fetch`, works in Node.js, Bun and Deno
 - **⌨️ Unix-friendly CLI** – stdout for data, stderr for diagnostics, meaningful exit codes, standalone binaries
 
@@ -313,8 +313,9 @@ All right, so here we are, in front of the elephants the cool thing about these 
 ```
 
 Text is normalized but never rewritten or summarized. Paragraphs break on speaker changes (`>>`), pauses of two seconds
-or more, and at sentence ends once a paragraph is long. Identical cues that overlap in time (an artifact of animated
-captions) are merged; identical text at a later time is kept, because people do repeat themselves.
+or more, and at sentence ends once a paragraph is long. A cue that repeats the previous text at the same start time
+(an artifact of animated captions) is dropped; identical text at any other time is kept, because people do repeat
+themselves and automatic captions overlap all the time.
 
 ## 🌍 Language selection
 
@@ -392,8 +393,8 @@ CLI entry point.
 Verified on 2026-12-04 from a residential connection, using Captio itself (Bun live tests and the built CLI on Node.js):
 
 - Manual captions in the original language, automatic captions, explicit languages and regional fallback (`de` →
-  `de-DE`), Czech videos with automatic captions only, track listing, metadata, all five output formats, stdin input,
-  pipes closing early, timeout and Ctrl+C handling.
+  `de-DE`), Czech videos with automatic captions only, track listing, metadata, text/Markdown/JSON/SRT/WebVTT output,
+  stdin input, pipes closing early, timeout and Ctrl+C handling.
 - Machine translation: refused with HTTP 429 and reported as `TRANSLATION_NOT_AVAILABLE`.
 
 Tested with fixtures only: cookie consent pages, CAPTCHA pages, bot checks, age restrictions, unavailable videos,
@@ -426,8 +427,19 @@ npm version patch      # bumps package.json and src/version.ts, commits and tags
 git push --follow-tags # the publish workflow tests, publishes to npm and creates a GitHub Release with binaries
 ```
 
-The release workflow publishes with npm provenance through trusted publishing (OIDC), so no npm token is stored in
-the repository. The release archives contain a single `captio` binary each, plus `SHA256SUMS`, ready for a Homebrew tap.
+The release workflow publishes with npm provenance through
+[trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no npm token is stored in the repository.
+This needs a one-time setup on npm before the first tagged release:
+
+```bash
+npm trust github captio --file publish.yml --repository OzzyCzech/captio --allow-publish
+```
+
+(or *Settings → Trusted publishing* on npmjs.com). For a package that has never been published, npm expects the first
+publish within two days of creating the configuration; alternatively publish the first version manually with
+`npm publish --access public` and configure trusted publishing afterwards.
+
+The release archives contain a single `captio` binary each, plus `SHA256SUMS`, ready for a Homebrew tap.
 
 ## 📜 License and attribution
 

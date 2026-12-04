@@ -188,8 +188,9 @@ function parseXml(data: string): TranscriptSegment[] {
  * Normalizes text, drops empty segments and removes duplicated cues.
  *
  * A cue is treated as a duplicate only when it repeats the previous text and starts at the
- * same time or while the previous cue is still on screen. Identical text that follows
- * later (repeated speech) is kept.
+ * same time (animated captions repeat cues like that). Identical text at a later time is
+ * kept, even when the cues overlap: automatic captions overlap all the time, and people do
+ * repeat themselves.
  */
 export function normalizeSegments(segments: TranscriptSegment[]): TranscriptSegment[] {
 	const result: TranscriptSegment[] = [];
@@ -200,12 +201,9 @@ export function normalizeSegments(segments: TranscriptSegment[]): TranscriptSegm
 		const duration = round(Math.max(0, segment.duration));
 
 		const previous = result.at(-1);
-		if (previous && previous.text === text) {
-			const previousEnd = previous.start + previous.duration;
-			if (Math.abs(start - previous.start) < 0.001 || start < previousEnd - 0.001) {
-				previous.duration = round(Math.max(previousEnd, start + duration) - previous.start);
-				continue;
-			}
+		if (previous && previous.text === text && Math.abs(start - previous.start) < 0.001) {
+			previous.duration = Math.max(previous.duration, duration);
+			continue;
 		}
 		result.push({ text, start, duration });
 	}
@@ -214,7 +212,10 @@ export function normalizeSegments(segments: TranscriptSegment[]): TranscriptSegm
 
 /** Decodes entities, removes formatting tags and zero-width characters, collapses whitespace. */
 export function normalizeText(text: string): string {
-	return stripTags(decodeEntities(text)).replace(/[​﻿]/g, "").replace(/\s+/g, " ").trim();
+	return stripTags(decodeEntities(text))
+		.replace(/[\u200B\uFEFF]/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
 }
 
 const NAMED_ENTITIES: Readonly<Record<string, string>> = {

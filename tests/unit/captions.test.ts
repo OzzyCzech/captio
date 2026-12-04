@@ -212,7 +212,7 @@ describe("normalizeText", () => {
 		["<b>bold</b> and <i>italic</i>", "bold and italic"],
 		["line one\nline two", "line one line two"],
 		["  lots   of\tspace  ", "lots of space"],
-		["​​zero​ width﻿", "zero width"],
+		["\u200b\u200bzero\u200b width\uFEFF", "zero width"],
 		["a < b and c > d", "a < b and c > d"],
 		["&#x1F600; &unknown; &nbsp;", "😀 &unknown;"],
 		["[Music]", "[Music]"],
@@ -226,15 +226,14 @@ describe("normalizeText", () => {
 });
 
 describe("normalizeSegments", () => {
-	test("drops exact duplicates and merges overlapping repeats", () => {
+	test("drops cues that repeat the previous text at the same time", () => {
 		const segments = normalizeSegments([
 			{ text: "We are trapped", start: 0, duration: 1.8 },
-			{ text: "We are trapped", start: 0, duration: 1.8 },
-			{ text: "We are trapped​", start: 1, duration: 1.5 },
+			{ text: "We are trapped\u200b", start: 0, duration: 2.2 },
 			{ text: "inside this house", start: 2.5, duration: 2 },
 		]);
 		expect(segments).toEqual([
-			{ text: "We are trapped", start: 0, duration: 2.5 },
+			{ text: "We are trapped", start: 0, duration: 2.2 },
 			{ text: "inside this house", start: 2.5, duration: 2 },
 		]);
 	});
@@ -248,6 +247,16 @@ describe("normalizeSegments", () => {
 			{ text: "No.", start: 7, duration: 1 },
 		]);
 		expect(segments.map((s) => s.start)).toEqual([0, 1, 5, 6, 7]);
+	});
+
+	test("keeps repeated lines of overlapping automatic captions", () => {
+		// Automatic captions stay on screen until the next line has scrolled in, so
+		// consecutive cues overlap even when the speaker repeats a sentence.
+		const segments = normalizeSegments([
+			{ text: "come on come on", start: 12.559, duration: 4.48 },
+			{ text: "come on come on", start: 14.36, duration: 5.28 },
+		]);
+		expect(segments).toHaveLength(2);
 	});
 
 	test("rounds to milliseconds and clamps negatives", () => {

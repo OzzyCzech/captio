@@ -93,4 +93,5 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 
 `npm version <patch|minor|major>` (syncs `src/version.ts`) → `git push --follow-tags`. The tag triggers
 `.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token),
-GitHub Release with archives and `SHA256SUMS`. Never publish from a local machine unless the maintainer asks.
+GitHub Release with archives and `SHA256SUMS`. Trusted publishing must be configured on npm once (see README).
+Never publish or push tags unless the maintainer asks.
