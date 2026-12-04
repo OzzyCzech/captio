@@ -9,6 +9,7 @@ All notable changes to this project are documented in this file. The format foll
 
 - Claude Code plugin with a `captio` skill: Claude fetches transcripts through the CLI when you share a YouTube link
   (`/plugin marketplace add OzzyCzech/captio`, then `/plugin install captio@captio`).
+- Captio icon in `brand/`, used in the README and as the Claude Code plugin icon.
 
 ## [0.1.1] - 2026-12-04
 

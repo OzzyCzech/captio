@@ -9,5 +9,6 @@
 	"homepage": "https://github.com/OzzyCzech/captio#readme",
 	"repository": "https://github.com/OzzyCzech/captio",
 	"license": "MIT",
+	"icon": "./brand/icon.png",
 	"keywords": ["youtube", "transcript", "captions", "subtitles", "summary"]
 }

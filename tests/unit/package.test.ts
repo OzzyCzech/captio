@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as captio from "../../src/index.js";
@@ -18,6 +18,7 @@ describe("package", () => {
 			readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"),
 		);
 		expect(plugin.version).toBe(pkg.version);
+		expect(existsSync(join(root, plugin.icon))).toBe(true);
 		expect(marketplace.plugins.map((entry: { name: string }) => entry.name)).toEqual([plugin.name]);
 		const skill = readFileSync(join(root, "skills/captio/SKILL.md"), "utf8");
 		expect(skill).toStartWith("---\nname: captio\n");

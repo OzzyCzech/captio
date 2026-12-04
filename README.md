@@ -1,4 +1,6 @@
-# 🎬 Captio
+<img src="brand/icon.svg" alt="" width="128" height="128" align="right">
+
+# Captio
 
 [![NPM Downloads](https://img.shields.io/npm/dm/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
 [![NPM Version](https://img.shields.io/npm/v/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
