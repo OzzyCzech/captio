@@ -15,11 +15,10 @@
 	</defs>
 	<use href="#shape" fill="url(#background)"/>
 	<use href="#shape" fill="url(#shine)"/>
-	<g transform="translate(78.40 87.20) scale(1.6)" fill="#FFFFFF">
-		<path d="M72,190C72,172 89,163 104,174L208,247C222,257 222,274 208,284L104,357C89,368 72,359 72,341L72,190Z"/>
-		<rect x="161.1" y="150.0" width="278.9" height="36" rx="18.0"/>
-		<rect x="258.5" y="215.0" width="211.5" height="36" rx="18.0"/>
-		<rect x="258.5" y="280.0" width="159.5" height="36" rx="18.0"/>
-		<rect x="161.1" y="345.0" width="183.9" height="36" rx="18.0"/>
+	<g transform="translate(132.38 122.59) scale(1.4667)" fill="#FFFFFF">
+		<path transform="translate(145.25 265.5) scale(1.12) translate(-145.25 -265.5)" d="M72,190C72,172 89,163 104,174L208,247C222,257 222,274 208,284L104,357C89,368 72,359 72,341L72,190Z"/>
+		<rect x="182.4" y="158.5" width="250.0" height="42" rx="21.0"/>
+		<rect x="257.3" y="244.5" width="215.0" height="42" rx="21.0"/>
+		<rect x="182.4" y="330.5" width="150.0" height="42" rx="21.0"/>
 	</g>
 </svg>
