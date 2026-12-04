@@ -1,0 +1,94 @@
+/**
+ * Packs the library like `npm publish` would, installs the tarball into a temporary
+ * project and runs tests/smoke/smoke.mjs under Node.js, Bun and Deno, plus the `captio` bin.
+ *
+ *   bun scripts/smoke.ts
+ *
+ * Runtimes that are not installed are skipped unless CI is set.
+ */
+import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+const dir = mkdtempSync(join(tmpdir(), "captio-smoke-"));
+
+interface Packed {
+	filename: string;
+	size: number;
+	files: { path: string }[];
+}
+
+function run(cmd: string[], cwd = root): string {
+	const result = Bun.spawnSync(cmd, { cwd, stdout: "pipe", stderr: "pipe" });
+	if (result.exitCode !== 0) {
+		console.error(result.stdout.toString(), result.stderr.toString());
+		throw new Error(`Command failed (${result.exitCode}): ${cmd.join(" ")}`);
+	}
+	return result.stdout.toString();
+}
+
+try {
+	run(["bun", "run", "build"]);
+	// Older npm versions print an array; npm 12 prints an object keyed by package name.
+	const output = JSON.parse(
+		run(["npm", "pack", "--json", "--ignore-scripts", "--pack-destination", dir]),
+	);
+	const packed: Packed = Array.isArray(output) ? output[0] : Object.values(output)[0];
+	const files = packed.files.map((file) => file.path);
+	if (
+		!files.includes("dist/index.js") ||
+		!files.includes("dist/index.d.ts") ||
+		!files.includes("dist/cli/index.js")
+	) {
+		throw new Error(`Package is missing build output: ${files.join(", ")}`);
+	}
+	if (
+		files.some(
+			(file) =>
+				file.startsWith("src/") || file.startsWith("tests/") || file.startsWith("dist/bin/"),
+		)
+	) {
+		throw new Error(`Package contains files it should not: ${files.join(", ")}`);
+	}
+	console.log(`✓ packed ${packed.filename} (${files.length} files, ${packed.size} bytes)`);
+
+	writeFileSync(
+		join(dir, "package.json"),
+		JSON.stringify({ name: "captio-smoke", private: true, type: "module" }),
+	);
+	run(
+		["npm", "install", "--no-audit", "--no-fund", "--ignore-scripts", `./${packed.filename}`],
+		dir,
+	);
+	copyFileSync(join(root, "tests/smoke/smoke.mjs"), join(dir, "smoke.mjs"));
+
+	const runtimes: [string, string[]][] = [
+		["node", ["node", "smoke.mjs"]],
+		["bun", ["bun", "smoke.mjs"]],
+		["deno", ["deno", "run", "--quiet", "smoke.mjs"]],
+	];
+	for (const [name, cmd] of runtimes) {
+		if (Bun.which(name) === null) {
+			if (process.env.CI) throw new Error(`${name} is not installed`);
+			console.log(`- ${name}: not installed, skipped`);
+			continue;
+		}
+		process.stdout.write(run(cmd, dir));
+	}
+
+	const bin = join(
+		dir,
+		"node_modules",
+		".bin",
+		process.platform === "win32" ? "captio.cmd" : "captio",
+	);
+	const printed = run([bin, "--version"], dir).trim();
+	if (printed !== version)
+		throw new Error(`captio --version printed "${printed}", expected "${version}"`);
+	console.log(`✓ bin: captio --version → ${printed}`);
+} finally {
+	rmSync(dir, { recursive: true, force: true });
+}

@@ -1,0 +1,8 @@
+{
+ "playabilityStatus": {
+  "status": "LOGIN_REQUIRED",
+  "reason": "This video may be inappropriate for some users.",
+  "errorScreen": {"confirmDialogRenderer": {"title": {"runs": [{"text": "You must sign in to view this video"}]}}}
+ },
+ "videoDetails": {"videoId": "Ac9_test-01", "title": "Age restricted test video", "lengthSeconds": "120", "channelId": "UCtestchannel000000000000", "author": "Test Channel"}
+}

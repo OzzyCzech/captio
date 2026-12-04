@@ -1,0 +1,96 @@
+# AGENTS.md
+
+Guidance for AI coding agents and contributors working on Captio.
+
+## What Captio is
+
+A zero-dependency TypeScript library and CLI that retrieves **existing** YouTube captions through YouTube's unofficial
+InnerTube API and formats them as text, Markdown, JSON, SRT or WebVTT. No audio/video downloads, no speech recognition,
+no AI rewriting of transcripts.
+
+Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching, auth, provider/plugin
+architecture, other video platforms.
+
+## Commands
+
+```bash
+bun install            # install dev dependencies (also builds dist/ via "prepare")
+bun run test           # tsc --noEmit + unit tests – must pass before every commit
+bun run format         # Biome format + lint (CI runs `biome ci`)
+bun run test:smoke     # npm pack → install → run under Node.js, Bun, Deno + bin check
+bun run test:live      # live YouTube tests – manual only, never in CI
+bun run build          # tsc → dist/ (ESM + .d.ts)
+bun run compile:all    # standalone binaries for all targets → dist/bin/
+bun run dev -- "URL"   # run the CLI from source
+```
+
+## Architecture
+
+```text
+src/
+├── index.ts              public API (named exports only)
+├── types.ts              public types – all times in seconds
+├── errors.ts             CaptioError + CaptioErrorCode
+├── version.ts            VERSION, synced from package.json by scripts/sync-version.ts
+├── transcript.ts         getTranscript, getText, listTranscripts, getVideoMetadata, selectTrack
+├── youtube/
+│   ├── config.ts         every YouTube-specific constant (client version, URLs, markers)
+│   ├── video-id.ts       parseVideoId – URL/ID validation
+│   ├── client.ts         HTTP session, watch page → API key → player request, playability errors, metadata
+│   └── captions.ts       track extraction, original language, caption URL validation, json3/XML parsing, normalization
+├── formatters/           text, markdown, json, srt, vtt + shared paragraphs/time helpers
+└── cli/
+    ├── index.ts          process wiring (argv, stdio, SIGINT, EPIPE, files) – the only runtime-specific code
+    └── run.ts            argument parsing (node:util parseArgs), output, exit codes; testable via run(argv, io)
+```
+
+Retrieval flow for one operation (one `Session`, at most 3 requests):
+
+1. `parseVideoId` validates input; URLs are only ever built from the ID.
+2. `GET https://www.youtube.com/watch?v=ID` → extract `INNERTUBE_API_KEY`; accept the consent wall once via a
+   `CONSENT` cookie; CAPTCHA page → `IP_BLOCKED`.
+3. `POST /youtubei/v1/player` with the ANDROID client context → playability check, captions, `videoDetails`.
+4. Select a track (`selectTrack`), validate its `baseUrl` (must be `https://www.youtube.com/api/timedtext`),
+   request `fmt=json3` (plus `tlang` for translations), parse JSON or fall back to XML.
+
+## Constraints
+
+- **Core is runtime-agnostic.** Nothing outside `src/cli/` may use `node:*`, `Bun.*`, `Deno.*` or `process`.
+  A unit test enforces this.
+- **The CLI uses only the public API** (`../index.js`). A unit test enforces this.
+- **No runtime dependencies.** Dev dependencies only.
+- **SSRF safety.** Never fetch a user-supplied URL. Never fetch a URL from a YouTube response without validating its
+  origin and path.
+- **No circumvention.** No CAPTCHA solving, PO-token generation, IP rotation or sign-in. Detect and report instead.
+- **Bounded retries.** Only network errors and HTTP 5xx are retried (`retries`, default 2, exponential backoff).
+  Never retry HTTP 429 or permanent errors.
+- **Don't fabricate.** Omit metadata YouTube does not provide. Never return a language that was not requested, never
+  translate silently.
+- **Errors** are always `CaptioError` with a `CaptioErrorCode`; keep `cause`, `videoId`, `status` where known.
+  New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
+- **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the README section
+  on live verification when you re-verify.
+
+## Code style
+
+- TypeScript strict via `@ozzyczech/tsconfig` (`nodenext`, `erasableSyntaxOnly` – no enums, no parameter properties,
+  `noUncheckedIndexedAccess`). Relative imports use `.js` extensions.
+- Biome: tabs, double quotes, line width 100, organized imports.
+- Small composable functions; the only class is `CaptioError`. kebab-case file names.
+- English for identifiers, comments, docs, commits. Conventional commits (`feat:`, `fix:`, `chore:`, `ci:`, `docs:`).
+
+## Testing
+
+- `bun:test`; unit tests live in `tests/unit`, never hit the network, and use `tests/helpers.ts` (`youtube()` mock
+  routes watch/player/timedtext requests and records calls).
+- Fixtures in `tests/fixtures` are sanitized: keep only `playabilityStatus`, `captions` and `videoDetails`; replace
+  `signature`, `ei` and `expire`; no IPs, visitor data or cookies. Check before committing new fixtures.
+- Every bug fix gets a test. New YouTube response shapes get a fixture.
+- `tests/integration/live.test.ts` runs only with `CAPTIO_LIVE=1`. Keep it small (YouTube rate-limits).
+- `tests/smoke/smoke.mjs` must stay runtime-agnostic (no `node:` imports) – it runs under Node.js, Bun and Deno.
+
+## Releasing
+
+`npm version <patch|minor|major>` (syncs `src/version.ts`) → `git push --follow-tags`. The tag triggers
+`.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token),
+GitHub Release with archives and `SHA256SUMS`. Never publish from a local machine unless the maintainer asks.

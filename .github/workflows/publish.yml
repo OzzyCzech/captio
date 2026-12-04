@@ -1,0 +1,67 @@
+name: Publish to npm & Create Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "26"
+          registry-url: "https://registry.npmjs.org"
+
+      - run: bun install --frozen-lockfile
+      - run: bun run build
+      - run: bun run test
+
+      - name: Check that the tag matches package.json
+        if: startsWith(github.ref, 'refs/tags/')
+        run: test "v$(node -p 'require("./package.json").version')" = "$GITHUB_REF_NAME"
+
+      - name: Compile standalone binaries
+        run: bun run compile:all
+
+      - name: Package binaries
+        run: |
+          cd dist/bin
+          for file in captio-*; do
+            target="${file%.exe}"
+            mkdir -p "pkg-$target"
+            if [ "$file" != "$target" ]; then
+              cp "$file" "pkg-$target/captio.exe"
+              (cd "pkg-$target" && zip -q "../$target.zip" captio.exe)
+            else
+              cp "$file" "pkg-$target/captio"
+              tar -czf "$target.tar.gz" -C "pkg-$target" captio
+            fi
+          done
+          sha256sum *.tar.gz *.zip > SHA256SUMS
+          cat SHA256SUMS
+
+      - name: Publish to npm
+        run: npm publish --provenance --access public --ignore-scripts
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          generate_release_notes: true
+          files: |
+            dist/bin/*.tar.gz
+            dist/bin/*.zip
+            dist/bin/SHA256SUMS

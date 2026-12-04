@@ -1,0 +1,438 @@
+# 🎬 Captio
+
+[![NPM Downloads](https://img.shields.io/npm/dm/captio?style=for-the-badge)](https://www.npmjs.com/package/captio)
+[![NPM Version](https://img.shields.io/npm/v/captio?style=for-the-badge)](https://www.npmjs.com/package/captio)
+[![NPM License](https://img.shields.io/npm/l/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/blob/main/LICENSE)
+[![Last Commit](https://img.shields.io/github/last-commit/OzzyCzech/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/commits/main)
+[![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/OzzyCzech/captio/main.yml?style=for-the-badge)](https://github.com/OzzyCzech/captio/actions)
+
+**Video transcripts for humans and AI agents.**
+
+Captio is a TypeScript library and CLI that retrieves the **existing captions** of YouTube videos — manually created
+subtitles and YouTube's automatically generated ones — and turns them into clean text, Markdown, JSON, SRT or WebVTT.
+
+Captio does **not** transcribe audio. It never downloads video or audio and does no speech recognition: if a video has no
+captions on YouTube, there is nothing to retrieve.
+
+> [!WARNING]
+> Captio uses YouTube's unofficial, undocumented interfaces (the InnerTube API used by YouTube's own apps). They can
+> change at any time without notice, and Captio may stop working until it is updated.
+
+## Features
+
+- **📝 Agent-friendly output** – plain text and Markdown built for LLM context windows, plus JSON, SRT and WebVTT
+- **🌍 Predictable language selection** – original language by default, ordered preferences, manual vs. automatic captions
+- **🧹 Clean text** – HTML entities decoded, formatting tags removed, whitespace normalized, duplicated cues merged
+- **🛑 Typed errors** – machine-readable error codes for every failure, with actionable messages
+- **🔒 Safe for servers** – only ever requests `www.youtube.com` URLs built from a validated video ID
+- **🚀 Zero dependencies** – native `fetch`, works in Node.js, Bun and Deno
+- **⌨️ Unix-friendly CLI** – stdout for data, stderr for diagnostics, meaningful exit codes, standalone binaries
+
+## 📦 Installation
+
+```bash
+npm install captio
+```
+
+```bash
+yarn add captio
+```
+
+```bash
+pnpm add captio
+```
+
+```bash
+bun add captio
+```
+
+Run the CLI without installing it:
+
+```bash
+npx captio "https://youtu.be/jNQXAC9IVRw"
+bunx captio "https://youtu.be/jNQXAC9IVRw"
+```
+
+Standalone executables (no Node.js or Bun required) for macOS, Linux and Windows are attached to each
+[GitHub Release](https://github.com/OzzyCzech/captio/releases).
+
+## 🚀 Quick start
+
+```bash
+captio "https://www.youtube.com/watch?v=jNQXAC9IVRw"
+```
+
+```text
+All right, so here we are, in front of the elephants the cool thing about these guys is that they have really...
+really really long trunks and that's cool (baaaaaaaaaaahhh!!) and that's pretty much all there is to say
+```
+
+```typescript
+import { getText } from "captio";
+
+const text = await getText("https://youtu.be/jNQXAC9IVRw");
+```
+
+## ⌨️ CLI
+
+```bash
+captio "YOUTUBE_URL"                        # plain text in the original language
+captio "VIDEO_ID"                           # a bare 11-character video ID works too
+captio "URL" --lang en                      # a specific language
+captio "URL" --lang cs,en                   # ordered preferences: Czech, otherwise English
+captio "URL" --format markdown              # Markdown with title, author, language…
+captio "URL" --format json                  # complete structured transcript
+captio "URL" --format srt                   # SubRip subtitles
+captio "URL" --format vtt                   # WebVTT subtitles
+captio "URL" --timestamps                   # one "[mm:ss] text" line per caption
+captio "URL" --generated-only               # only automatic captions
+captio "URL" --translate de                 # YouTube machine translation (see limitations)
+captio "URL" --list                         # available caption tracks
+captio "URL" --metadata                     # video details instead of the transcript
+captio "URL" --output transcript.md         # write to a file; format inferred from the extension
+echo "URL" | captio                         # read the URL from standard input
+```
+
+| Option                 | Description                                                   |
+| ---------------------- | ------------------------------------------------------------- |
+| `-l, --lang <codes>`   | Preferred languages in order, comma-separated or repeated     |
+| `-f, --format <fmt>`   | `text` (default), `markdown`, `json`, `srt`, `vtt`            |
+| `-t, --timestamps`     | Timestamps in text and Markdown output                        |
+| `--no-header`          | Markdown without the video details header                     |
+| `-g, --generated-only` | Only use automatically generated captions                     |
+| `--prefer-generated`   | Prefer automatic captions over manual ones                    |
+| `--translate <code>`   | Translate into a language using YouTube's machine translation |
+| `--list`               | List the available caption tracks (`--format json` for JSON)  |
+| `--metadata`           | Print video details (`--format json` or `markdown` supported) |
+| `-o, --output <file>`  | Write to a file instead of standard output                    |
+| `--timeout <seconds>`  | Give up after this many seconds (default: 30)                 |
+| `-v, --verbose`        | Log requests and the selected track to standard error         |
+| `-h, --help`           | Show help                                                     |
+| `-V, --version`        | Show the version                                              |
+
+Captio writes only the requested data to standard output, so it composes with other tools:
+
+```bash
+captio "URL" | pbcopy
+captio "URL" > transcript.txt
+captio "URL" --format json | jq '.segments | length'
+captio "URL" --format markdown | claude -p "Summarize this video"
+```
+
+Errors go to standard error as `captio: <message> [ERROR_CODE]`, and the exit code tells what happened:
+
+| Exit code | Meaning                                                                   |
+| --------- | ------------------------------------------------------------------------- |
+| `0`       | Success                                                                   |
+| `1`       | Unexpected error                                                          |
+| `2`       | Invalid usage or video URL/ID                                             |
+| `3`       | Video, captions, language or translation not available, or age-restricted |
+| `4`       | Blocked by YouTube: bot check, rate limit, PO token or consent page       |
+| `5`       | Network error or timeout                                                  |
+| `6`       | Unexpected response from YouTube (the API may have changed)               |
+| `130`     | Interrupted (Ctrl+C)                                                      |
+
+Video IDs that start with `-` work as they are (`captio -abcdefghij`) or after `--`.
+
+## 📚 Library
+
+```typescript
+import {
+	getTranscript,
+	getText,
+	listTranscripts,
+	getVideoMetadata,
+	formatTranscript,
+	parseVideoId,
+} from "captio";
+
+// Transcript with structured segments, in Czech or else English
+const transcript = await getTranscript(url, { languages: ["cs", "en"] });
+
+// Plain text (original language)
+const text = await getText(url);
+
+// Available caption tracks
+const tracks = await listTranscripts(url);
+
+// Title, author, duration…
+const metadata = await getVideoMetadata(url);
+
+// Formatting is independent of retrieval: fetch once, render many times
+const markdown = formatTranscript(transcript, "markdown");
+const srt = formatTranscript(transcript, "srt");
+
+// Validate input without any request
+const id = parseVideoId("https://youtu.be/jNQXAC9IVRw?t=5"); // "jNQXAC9IVRw"
+```
+
+### Functions
+
+| Function                                          | Returns                      | Requests |
+| ------------------------------------------------- | ---------------------------- | -------- |
+| `getTranscript(input, options?)`                  | `Promise<Transcript>`        | 3        |
+| `getText(input, options?)`                        | `Promise<string>`            | 3        |
+| `listTranscripts(input, options?)`                | `Promise<TranscriptTrack[]>` | 2        |
+| `getVideoMetadata(input, options?)`               | `Promise<VideoMetadata>`     | 2        |
+| `formatTranscript(transcript, format?, options?)` | `string`                     | 0        |
+| `parseVideoId(input)`                             | `string`                     | 0        |
+
+`input` is a YouTube URL (watch, `youtu.be`, Shorts, embed, live, with or without extra parameters) or a video ID.
+Each operation fetches the video information once and reuses it.
+
+### Options
+
+```typescript
+interface TranscriptOptions {
+	languages?: string[]; // language codes in order of preference
+	preferGenerated?: boolean; // prefer automatic over manual captions
+	generatedOnly?: boolean; // only automatic captions
+	translateTo?: string; // machine-translate into this language
+	timeout?: number; // whole operation, in milliseconds (default 30000)
+	signal?: AbortSignal; // cancellation
+	fetch?: typeof fetch; // custom fetch, e.g. with a proxy agent
+	retries?: number; // retries for network errors and HTTP 5xx (default 2)
+}
+
+interface FormatOptions {
+	timestamps?: boolean; // text and markdown: one timestamped line per segment
+	metadata?: boolean; // markdown: include the header (default true)
+}
+```
+
+`listTranscripts` and `getVideoMetadata` accept `timeout`, `signal`, `fetch` and `retries`; `getText` also accepts
+`timestamps`.
+
+### Data
+
+All times are in **seconds** (fractional, millisecond precision).
+
+```typescript
+interface Transcript {
+	video: VideoMetadata;
+	language: string; // "English" (target language when translated)
+	languageCode: string; // "en"
+	isGenerated: boolean; // automatic speech recognition captions
+	isTranslated: boolean; // machine-translated by YouTube
+	translatedFrom?: string; // source language code, when translated
+	segments: TranscriptSegment[];
+}
+
+interface TranscriptSegment {
+	text: string; // normalized caption text
+	start: number; // seconds from the start of the video
+	duration: number; // seconds on screen (automatic captions often overlap)
+}
+
+interface TranscriptTrack {
+	language: string; // "Czech"
+	languageCode: string; // "cs"
+	isGenerated: boolean;
+	isTranslatable: boolean;
+	translationLanguages: string[];
+}
+
+interface VideoMetadata {
+	id: string;
+	url: string; // canonical watch URL
+	title?: string;
+	author?: string;
+	channelId?: string;
+	duration?: number; // seconds
+	thumbnail?: string;
+	description?: string;
+}
+```
+
+Fields YouTube does not report are left out, never guessed.
+
+### Errors
+
+Every failure is a `CaptioError` with a machine-readable `code`:
+
+```typescript
+import { getTranscript, isCaptioError } from "captio";
+
+try {
+	await getTranscript(url, { languages: ["cs"] });
+} catch (error) {
+	if (isCaptioError(error, "LANGUAGE_NOT_AVAILABLE")) {
+		console.log("Available:", error.availableLanguages);
+	} else if (isCaptioError(error, "RATE_LIMITED")) {
+		console.log("Retry after", error.retryAfter, "seconds");
+	} else {
+		throw error;
+	}
+}
+```
+
+| Code                        | Meaning                                                                  |
+| --------------------------- | ------------------------------------------------------------------------ |
+| `INVALID_VIDEO_ID`          | Not a video ID or a supported YouTube URL                                |
+| `VIDEO_UNAVAILABLE`         | Video removed, private, region-blocked or otherwise unplayable           |
+| `TRANSCRIPTS_DISABLED`      | The video has no captions                                                |
+| `TRANSCRIPT_NOT_FOUND`      | Captions exist, but none of the requested type (`generatedOnly`)         |
+| `LANGUAGE_NOT_AVAILABLE`    | None of the requested languages exists (`availableLanguages` lists them) |
+| `TRANSLATION_NOT_AVAILABLE` | The translation is not offered or YouTube refused it                     |
+| `AGE_RESTRICTED`            | YouTube requires sign-in; Captio does not sign in                        |
+| `CONSENT_REQUIRED`          | A cookie consent page could not be accepted automatically                |
+| `IP_BLOCKED`                | YouTube's bot check or CAPTCHA blocked the request                       |
+| `RATE_LIMITED`              | HTTP 429; `retryAfter` holds the `Retry-After` value in seconds          |
+| `PO_TOKEN_REQUIRED`         | The caption URL needs a Proof of Origin token                            |
+| `NETWORK_ERROR`             | Network failure or unexpected HTTP status (`status`)                     |
+| `TIMEOUT`                   | The operation exceeded `timeout`                                         |
+| `ABORTED`                   | Cancelled through `signal`                                               |
+| `INVALID_RESPONSE`          | Empty or malformed response                                              |
+| `API_CHANGED`               | The response no longer has the expected structure                        |
+
+The original error is kept in `error.cause`. Network errors and HTTP 5xx responses are retried up to `retries` times
+with exponential backoff; HTTP 429 and permanent errors are never retried.
+
+## 📄 Output formats
+
+| Format     | Description                                                                                                                                        |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text`     | Readable paragraphs without metadata. With `timestamps`: one `[mm:ss] text` line per caption.                                                      |
+| `markdown` | Title, source, author, duration, language and caption type, then the transcript. With `timestamps`: list items linking to the moment in the video. |
+| `json`     | The complete `Transcript` object.                                                                                                                  |
+| `srt`      | SubRip subtitles. Overlapping automatic captions are cut at the next cue.                                                                          |
+| `vtt`      | WebVTT subtitles with escaped cue text.                                                                                                            |
+
+```markdown
+# Me at the zoo
+
+- Source: https://www.youtube.com/watch?v=jNQXAC9IVRw
+- Author: jawed
+- Duration: 00:19
+- Language: English (en)
+- Transcript: Manually created
+
+## Transcript
+
+All right, so here we are, in front of the elephants the cool thing about these guys is…
+```
+
+Text is normalized but never rewritten or summarized. Paragraphs break on speaker changes (`>>`), pauses of two seconds
+or more, and at sentence ends once a paragraph is long. Identical cues that overlap in time (an artifact of animated
+captions) are merged; identical text at a later time is kept, because people do repeat themselves.
+
+## 🌍 Language selection
+
+1. **No `languages`** – the video's original (spoken) language, taken from YouTube's automatic captions, which are
+   always generated from the audio. Manual captions in that language win over automatic ones. If the original language
+   cannot be determined, YouTube's default track is used.
+2. **`languages: ['cs', 'en']`** – tried in order; the first language with any captions wins. Within one language,
+   manual captions win unless `preferGenerated` is set.
+3. **Regional variants** – `de` matches `de-DE`, `pt` matches `pt-BR`, and `en-US` matches `en`. Exact matches win;
+   `pt-BR` never matches `pt-PT`.
+4. **`generatedOnly`** – only automatic captions are considered.
+5. **`translateTo: 'de'`** – a native German track is returned as-is if there is one. Otherwise the track selected by
+   the rules above is machine-translated by YouTube, if YouTube offers that language (`translationLanguages`).
+
+Captio never silently translates and never returns an unrelated language: if nothing matches, it throws
+`LANGUAGE_NOT_AVAILABLE` with the available languages. `isGenerated` and `isTranslated` always tell what you got.
+
+## 🤖 AI agents
+
+Markdown gives an agent the transcript plus the context to cite it:
+
+```bash
+captio "URL" --format markdown | claude -p "Summarize this video in five bullet points"
+captio "URL" --format markdown --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
+```
+
+Agents with shell access can call the CLI directly; exit codes and `[ERROR_CODE]` messages on stderr make failures
+easy to handle. In your own agent or tool server, use the library:
+
+```typescript
+import { formatTranscript, getTranscript, isCaptioError } from "captio";
+
+export async function youtubeTranscriptTool({ url, language }: { url: string; language?: string }) {
+	try {
+		const transcript = await getTranscript(url, language ? { languages: [language] } : {});
+		return formatTranscript(transcript, "markdown");
+	} catch (error) {
+		if (isCaptioError(error)) return `Transcript unavailable (${error.code}): ${error.message}`;
+		throw error;
+	}
+}
+```
+
+## ⚙️ Runtime compatibility
+
+| Runtime         | Support                                                                                        |
+| --------------- | ---------------------------------------------------------------------------------------------- |
+| Node.js ≥ 22    | ✅ Library and CLI                                                                             |
+| Bun             | ✅ Library and CLI, plus standalone executables via `bun build --compile`                      |
+| Deno 2          | ✅ Library                                                                                     |
+| Edge/serverless | Should work wherever `fetch`, `AbortSignal.timeout` and `AbortSignal.any` exist (not tested)   |
+| Browsers        | ❌ YouTube does not send CORS headers, so browsers block the requests. Run Captio on a server. |
+
+The core library uses only web-standard APIs. Runtime-specific code (arguments, streams, files, signals) lives in the
+CLI entry point.
+
+## ⚠️ Known limitations
+
+- **Unofficial API.** Captio follows what YouTube's Android app does. When YouTube changes it, expect `API_CHANGED`,
+  `PO_TOKEN_REQUIRED` or `INVALID_RESPONSE` until Captio is updated. YouTube-specific settings live in
+  [`src/youtube/config.ts`](src/youtube/config.ts).
+- **IP blocking.** YouTube often blocks cloud and datacenter IPs (`IP_BLOCKED`, `RATE_LIMITED`). Captio does not
+  bypass CAPTCHAs or bot checks and does not rotate IPs. A custom `fetch` can route requests through a proxy you are
+  allowed to use.
+- **Machine translation is currently refused.** As of December 2026, YouTube answers anonymous requests for
+  auto-translated captions with HTTP 429, while the original captions download fine (also reported upstream in
+  [youtube-transcript-api#572](https://github.com/jdepoix/youtube-transcript-api/issues/572)). Captio reports this as
+  `TRANSLATION_NOT_AVAILABLE`. The list of languages YouTube offers for translation is also short (about 18).
+- **No sign-in.** Age-restricted, private and members-only videos are not supported.
+- **Live streams.** Captions of a stream that is still live are usually not available until it ends.
+- **No speech recognition.** Videos without captions have no transcript.
+
+### What has been verified against live YouTube
+
+Verified on 2026-12-04 from a residential connection, using Captio itself (Bun live tests and the built CLI on Node.js):
+
+- Manual captions in the original language, automatic captions, explicit languages and regional fallback (`de` →
+  `de-DE`), Czech videos with automatic captions only, track listing, metadata, all five output formats, stdin input,
+  pipes closing early, timeout and Ctrl+C handling.
+- Machine translation: refused with HTTP 429 and reported as `TRANSLATION_NOT_AVAILABLE`.
+
+Tested with fixtures only: cookie consent pages, CAPTCHA pages, bot checks, age restrictions, unavailable videos,
+PO-token caption URLs, rate limiting, retries, XML caption formats and successful machine translation. The fixtures are
+sanitized excerpts of real responses or follow the structures documented by the reference implementation.
+
+## 🛠️ Development
+
+Requires [Bun](https://bun.sh) (version pinned in `package.json`).
+
+```bash
+bun install            # also builds dist/
+bun run dev -- "URL"   # run the CLI from source
+bun run test           # typecheck + unit tests (no network)
+bun run test:live      # live tests against YouTube (manual only, ~20 requests)
+bun run test:smoke     # pack, install and run under Node.js, Bun and Deno
+bun run format         # Biome format + lint
+bun run build          # ESM + declarations into dist/
+bun run compile        # standalone executable for this machine: dist/bin/captio
+bun run compile:all    # executables for macOS, Linux and Windows (x64/arm64)
+```
+
+Unit tests use mocked `fetch` responses and sanitized fixtures in `tests/fixtures`; they never touch the network.
+See [AGENTS.md](AGENTS.md) for architecture and conventions.
+
+### Releasing
+
+```bash
+npm version patch      # bumps package.json and src/version.ts, commits and tags
+git push --follow-tags # the publish workflow tests, publishes to npm and creates a GitHub Release with binaries
+```
+
+The release workflow publishes with npm provenance through trusted publishing (OIDC), so no npm token is stored in
+the repository. The release archives contain a single `captio` binary each, plus `SHA256SUMS`, ready for a Homebrew tap.
+
+## 📜 License and attribution
+
+[MIT](LICENSE) © Roman Ožana
+
+Captio's YouTube retrieval logic is derived from
+[youtube-transcript-api](https://github.com/jdepoix/youtube-transcript-api) by Jonas Depoix (MIT). Its license notice
+is included in [LICENSE](LICENSE). Captio is not affiliated with YouTube or Google.

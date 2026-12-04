@@ -1,0 +1,58 @@
+import { describe, expect, test } from "bun:test";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as captio from "../../src/index.js";
+
+const root = fileURLToPath(new URL("../../", import.meta.url));
+const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
+
+describe("package", () => {
+	test("VERSION matches package.json", () => {
+		expect(captio.VERSION).toBe(pkg.version);
+	});
+
+	test("exports the documented API", () => {
+		expect(Object.keys(captio).sort()).toEqual([
+			"CaptioError",
+			"TRANSCRIPT_FORMATS",
+			"VERSION",
+			"formatTranscript",
+			"getText",
+			"getTranscript",
+			"getVideoMetadata",
+			"isCaptioError",
+			"listTranscripts",
+			"parseVideoId",
+		]);
+	});
+
+	test("has no runtime dependencies", () => {
+		expect(pkg.dependencies ?? {}).toEqual({});
+	});
+
+	test("the core library uses no runtime-specific APIs", () => {
+		const files = readdirSync(join(root, "src"), { recursive: true, encoding: "utf8" }).filter(
+			(file) => file.endsWith(".ts") && !file.startsWith("cli"),
+		);
+		expect(files.length).toBeGreaterThan(10);
+		for (const file of files) {
+			const source = readFileSync(join(root, "src", file), "utf8");
+			expect({
+				file,
+				match: source.match(/from "node:|\bBun\.|\bDeno\.|\bprocess\.|\brequire\(/)?.[0],
+			}).toEqual({
+				file,
+				match: undefined,
+			});
+		}
+	});
+
+	test("the CLI only uses the public API", () => {
+		for (const file of ["cli/index.ts", "cli/run.ts"]) {
+			const source = readFileSync(join(root, "src", file), "utf8");
+			const imports = [...source.matchAll(/from "(\.[^"]+)"/g)].map((match) => match[1]);
+			expect(imports.every((path) => path === "../index.js" || path === "./run.js")).toBe(true);
+		}
+	});
+});

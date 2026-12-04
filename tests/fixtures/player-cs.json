@@ -1,0 +1,68 @@
+{
+ "playabilityStatus": {
+  "status": "OK",
+  "playableInEmbed": true
+ },
+ "captions": {
+  "playerCaptionsTracklistRenderer": {
+   "captionTracks": [
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=2iIjSufmnnA&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&xospf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&kind=asr&lang=cs&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Czech (auto-generated)"
+       }
+      ]
+     },
+     "vssId": "a.cs",
+     "languageCode": "cs",
+     "kind": "asr",
+     "isTranslatable": true,
+     "trackName": ""
+    }
+   ],
+   "audioTracks": [
+    {
+     "captionTrackIndices": [
+      0
+     ]
+    }
+   ],
+   "defaultAudioTrackIndex": 0
+  }
+ },
+ "videoDetails": {
+  "videoId": "2iIjSufmnnA",
+  "title": "Tary: Videa jsou hrozná, beru to na sebe. Psycholožka nás proškolí, abychom nepůsobili nátlakově",
+  "lengthSeconds": "708",
+  "channelId": "UCFb-u3ISt99gxZ9TxIQW7UA",
+  "shortDescription": "🔗| Celé video si pusťte ZDE: https://dvtv.ink/tary\n\n💬| „Na Tary Campu vůbec nebylo plánované mluvit o autě. Přijel turnus a děcka strašně zajímalo moje auto. Umístit video na naše sítě nebylo rozumné,",
+  "thumbnail": {
+   "thumbnails": [
+    {
+     "url": "https://i.ytimg.com/vi/2iIjSufmnnA/default.jpg",
+     "width": 120,
+     "height": 90
+    },
+    {
+     "url": "https://i.ytimg.com/vi/2iIjSufmnnA/mqdefault.jpg",
+     "width": 320,
+     "height": 180
+    },
+    {
+     "url": "https://i.ytimg.com/vi/2iIjSufmnnA/hqdefault.jpg",
+     "width": 480,
+     "height": 360
+    },
+    {
+     "url": "https://i.ytimg.com/vi/2iIjSufmnnA/sddefault.jpg",
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  "author": "DVTV",
+  "isLiveContent": false
+ }
+}

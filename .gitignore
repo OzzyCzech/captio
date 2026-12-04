@@ -1,0 +1,9 @@
+/node_modules
+/dist
+*.tsbuildinfo
+.DS_Store
+
+# Ignore lock files of other package managers
+yarn.lock
+package-lock.json
+pnpm-lock.yaml

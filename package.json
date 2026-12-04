@@ -1,0 +1,73 @@
+{
+	"name": "captio",
+	"version": "0.1.0",
+	"description": "Video transcripts for humans and AI agents. Fetch existing YouTube captions as text, Markdown, JSON, SRT or WebVTT.",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/OzzyCzech/captio.git"
+	},
+	"homepage": "https://github.com/OzzyCzech/captio#readme",
+	"bugs": "https://github.com/OzzyCzech/captio/issues",
+	"publishConfig": {
+		"access": "public"
+	},
+	"author": "Roman Ožana <roman@ozana.cz>",
+	"keywords": [
+		"youtube",
+		"transcript",
+		"youtube-transcript",
+		"captions",
+		"subtitles",
+		"srt",
+		"webvtt",
+		"cli",
+		"ai",
+		"ai-agents",
+		"llm",
+		"mcp"
+	],
+	"license": "MIT",
+	"type": "module",
+	"main": "dist/index.js",
+	"types": "dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts",
+			"default": "./dist/index.js"
+		},
+		"./package.json": "./package.json"
+	},
+	"bin": {
+		"captio": "dist/cli/index.js"
+	},
+	"files": [
+		"dist",
+		"!dist/bin"
+	],
+	"sideEffects": false,
+	"engines": {
+		"node": ">=22"
+	},
+	"packageManager": "bun@1.4.5",
+	"scripts": {
+		"dev": "bun run src/cli/index.ts",
+		"build": "tsc --build tsconfig.build.json --clean && tsc -p tsconfig.build.json",
+		"compile": "bun build ./src/cli/index.ts --compile --minify --outfile ./dist/bin/captio",
+		"compile:all": "bun scripts/compile.ts",
+		"prepare": "bun run build",
+		"typecheck": "tsc --noEmit",
+		"test": "tsc --noEmit && bun test tests/unit",
+		"test:live": "CAPTIO_LIVE=1 bun test tests/integration",
+		"test:smoke": "bun scripts/smoke.ts",
+		"format": "biome check --write .",
+		"format:check": "biome check .",
+		"version": "bun scripts/sync-version.ts && git add src/version.ts"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.5.15",
+		"@ozzyczech/tsconfig": "^2.1.0",
+		"@types/bun": "^1.4.5",
+		"@types/node": "^26.6.5",
+		"typescript": "^6.0.3"
+	}
+}
