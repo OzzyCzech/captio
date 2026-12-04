@@ -1,13 +1,12 @@
+# Captio
+
 [![NPM Downloads](https://img.shields.io/npm/dm/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
 [![NPM Version](https://img.shields.io/npm/v/@ozzyczech/captio?style=for-the-badge)](https://www.npmjs.com/package/@ozzyczech/captio)
 [![NPM License](https://img.shields.io/npm/l/@ozzyczech/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/blob/main/LICENSE)
 [![Last Commit](https://img.shields.io/github/last-commit/OzzyCzech/captio?style=for-the-badge)](https://github.com/OzzyCzech/captio/commits/main)
 [![GitHub Workflow Status](https://img.shields.io/github/actions/workflow/status/OzzyCzech/captio/main.yml?style=for-the-badge)](https://github.com/OzzyCzech/captio/actions)
 
-
-<img src="brand/icon.svg" alt="" width="128" height="128" align="right">
-
-# Captio
+<img src="brand/icon.svg" alt="" width="128" height="128" align="center">
 
 **Video transcripts for humans and AI agents.**
 
