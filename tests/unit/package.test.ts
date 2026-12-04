@@ -12,6 +12,18 @@ describe("package", () => {
 		expect(captio.VERSION).toBe(pkg.version);
 	});
 
+	test("Claude Code plugin matches package.json", () => {
+		const plugin = JSON.parse(readFileSync(join(root, ".claude-plugin/plugin.json"), "utf8"));
+		const marketplace = JSON.parse(
+			readFileSync(join(root, ".claude-plugin/marketplace.json"), "utf8"),
+		);
+		expect(plugin.version).toBe(pkg.version);
+		expect(marketplace.plugins.map((entry: { name: string }) => entry.name)).toEqual([plugin.name]);
+		const skill = readFileSync(join(root, "skills/captio/SKILL.md"), "utf8");
+		expect(skill).toStartWith("---\nname: captio\n");
+		expect(skill).toContain(`npx -y ${pkg.name}@latest`);
+	});
+
 	test("exports the documented API", () => {
 		expect(Object.keys(captio).sort()).toEqual([
 			"CaptioError",

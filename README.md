@@ -349,6 +349,21 @@ captio "URL" --format markdown | claude -p "Summarize this video in five bullet 
 captio "URL" --format markdown --timestamps | claude -p "Where does the speaker talk about pricing? Cite timestamps."
 ```
 
+### Claude Code plugin
+
+This repository is also a Claude Code plugin with a `captio` skill. Claude then fetches the transcript on its own
+whenever you share a YouTube link and ask about the video, or when you run `/captio:captio <url> [task]`:
+
+```text
+/plugin marketplace add OzzyCzech/captio
+/plugin install captio@captio
+```
+
+The skill runs `npx -y @ozzyczech/captio@latest`, so it needs Node.js but no separate install. Other agents that
+support skills in the `SKILL.md` format can use [`skills/captio/SKILL.md`](skills/captio/SKILL.md) as it is.
+
+### Other agents
+
 Agents with shell access can call the CLI directly; exit codes and `[ERROR_CODE]` messages on stderr make failures
 easy to handle. In your own agent or tool server, use the library:
 
@@ -430,7 +445,7 @@ See [AGENTS.md](AGENTS.md) for architecture and conventions.
 ### Releasing
 
 ```bash
-npm version patch      # bumps package.json and src/version.ts, commits and tags
+npm version patch      # bumps package.json, src/version.ts and the plugin manifest, commits and tags
 git push --follow-tags # the publish workflow tests, publishes to npm and creates a GitHub Release with binaries
 ```
 

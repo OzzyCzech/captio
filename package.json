@@ -61,7 +61,7 @@
 		"test:smoke": "bun scripts/smoke.ts",
 		"format": "biome check --write .",
 		"format:check": "biome check .",
-		"version": "bun scripts/sync-version.ts && git add src/version.ts"
+		"version": "bun scripts/sync-version.ts && git add src/version.ts .claude-plugin/plugin.json"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.5.15",

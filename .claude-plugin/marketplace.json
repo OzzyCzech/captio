@@ -1,0 +1,18 @@
+{
+	"name": "captio",
+	"owner": {
+		"name": "Roman Ožana",
+		"url": "https://github.com/OzzyCzech"
+	},
+	"metadata": {
+		"description": "Captio: video transcripts for humans and AI agents."
+	},
+	"plugins": [
+		{
+			"name": "captio",
+			"source": "./",
+			"description": "YouTube transcripts for AI agents: summarize, quote with timestamps or export subtitles of any YouTube video that has captions.",
+			"category": "productivity"
+		}
+	]
+}

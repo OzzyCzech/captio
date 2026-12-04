@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Added
+
+- Claude Code plugin with a `captio` skill: Claude fetches transcripts through the CLI when you share a YouTube link
+  (`/plugin marketplace add OzzyCzech/captio`, then `/plugin install captio@captio`).
+
 ## [0.1.1] - 2026-12-04
 
 ### Fixed

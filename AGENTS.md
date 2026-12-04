@@ -8,8 +8,8 @@ A zero-dependency TypeScript library and CLI that retrieves **existing** YouTube
 InnerTube API and formats them as text, Markdown, JSON, SRT or WebVTT. No audio/video downloads, no speech recognition,
 no AI rewriting of transcripts.
 
-Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching, auth, provider/plugin
-architecture, other video platforms.
+Out of scope until a real use case needs it: web app, REST API, MCP server, database, caching, auth, a provider or
+plugin architecture inside the library, other video platforms.
 
 ## Commands
 
@@ -42,6 +42,9 @@ src/
 └── cli/
     ├── index.ts          process wiring (argv, stdio, SIGINT, EPIPE, files) – the only runtime-specific code
     └── run.ts            argument parsing (node:util parseArgs), output, exit codes; testable via run(argv, io)
+
+.claude-plugin/           Claude Code plugin and marketplace manifests (plugin version synced from package.json)
+skills/captio/SKILL.md    agent skill: runs the CLI via `npx -y @ozzyczech/captio@latest`
 ```
 
 Retrieval flow for one operation (one `Session`, at most 3 requests):
@@ -68,6 +71,8 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
   translate silently.
 - **Errors** are always `CaptioError` with a `CaptioErrorCode`; keep `cause`, `videoId`, `status` where known.
   New failure modes get a code mapping in `src/cli/run.ts` (`EXIT_BY_CODE`) and a row in the README table.
+- **The skill follows the CLI.** When flags, formats or exit codes change, update `skills/captio/SKILL.md`.
+  Biome skips that file because its formatter breaks the YAML frontmatter.
 - **YouTube changes** go into `src/youtube/config.ts`. Update the "last verified" date there and the README section
   on live verification when you re-verify.
 
@@ -91,7 +96,7 @@ Retrieval flow for one operation (one `Session`, at most 3 requests):
 
 ## Releasing
 
-`npm version <patch|minor|major>` (syncs `src/version.ts`) → `git push --follow-tags`. The tag triggers
+`npm version <patch|minor|major>` (syncs `src/version.ts` and `.claude-plugin/plugin.json`) → `git push --follow-tags`. The tag triggers
 `.github/workflows/publish.yml`: test, compile binaries, `npm publish --provenance` (trusted publishing, no token),
 GitHub Release with archives and `SHA256SUMS`. Trusted publishing must be configured on npm once (see README).
 Never publish or push tags unless the maintainer asks.
