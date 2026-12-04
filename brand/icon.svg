@@ -2,10 +2,10 @@
 	<title>Captio</title>
 	<!-- A play button with transcript lines. brand/icon.png is a 1024 px render of this file. -->
 	<defs>
-		<!-- "Royal Blue" from uiGradients -->
+		<!-- "Frost" from uiGradients -->
 		<linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
-			<stop offset="0" stop-color="#536976"/>
-			<stop offset="1" stop-color="#292E49"/>
+			<stop offset="0" stop-color="#004E92"/>
+			<stop offset="1" stop-color="#000428"/>
 		</linearGradient>
 		<radialGradient id="shine" cx="0.22" cy="0.1" r="0.9">
 			<stop offset="0" stop-color="#FFFFFF" stop-opacity="0.2"/>
