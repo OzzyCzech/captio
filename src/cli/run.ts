@@ -67,6 +67,7 @@ Options:
   -f, --format <format>    text (default), markdown, json, srt or vtt
   -t, --timestamps         Add timestamps to text and markdown output
       --no-header          Markdown without the video details header
+      --no-chapters        Markdown without the video's chapter headings
   -g, --generated-only     Only use automatically generated captions
       --prefer-generated   Prefer automatic captions over manual ones
       --translate <code>   Translate into a language (YouTube machine translation)
@@ -113,6 +114,7 @@ const OPTIONS = {
 	format: { type: "string", short: "f" },
 	timestamps: { type: "boolean", short: "t" },
 	"no-header": { type: "boolean" },
+	"no-chapters": { type: "boolean" },
 	"generated-only": { type: "boolean", short: "g" },
 	"prefer-generated": { type: "boolean" },
 	translate: { type: "string" },
@@ -191,6 +193,7 @@ export async function run(argv: string[], io: CliIo): Promise<number> {
 			output = formatTranscript(transcript, format, {
 				timestamps: values.timestamps === true,
 				metadata: values["no-header"] !== true,
+				chapters: values["no-chapters"] !== true,
 			});
 		}
 
@@ -297,6 +300,14 @@ function formatMetadata(metadata: VideoMetadata, format: TranscriptFormat): stri
 		if (metadata.channelId !== undefined) lines.push(`- Channel ID: ${metadata.channelId}`);
 		if (duration !== undefined) lines.push(`- Duration: ${duration}`);
 		if (metadata.thumbnail !== undefined) lines.push(`- Thumbnail: ${metadata.thumbnail}`);
+		if (metadata.chapters !== undefined) {
+			lines.push("", "## Chapters", "");
+			for (const chapter of metadata.chapters) {
+				lines.push(
+					`- [${clock(chapter.start)}](${metadata.url}&t=${chapter.start}s) ${chapter.title}`,
+				);
+			}
+		}
 		if (metadata.description !== undefined)
 			lines.push("", "## Description", "", metadata.description);
 		return lines.join("\n");
@@ -313,6 +324,10 @@ function formatMetadata(metadata: VideoMetadata, format: TranscriptFormat): stri
 	const lines = fields
 		.filter(([, value]) => value !== undefined)
 		.map(([name, value]) => `${name}: ${value}`);
+	if (metadata.chapters !== undefined) {
+		lines.push("", "Chapters:");
+		for (const chapter of metadata.chapters) lines.push(`${clock(chapter.start)} ${chapter.title}`);
+	}
 	if (metadata.description !== undefined) lines.push("", metadata.description);
 	return lines.join("\n");
 }

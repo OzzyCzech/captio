@@ -37,8 +37,11 @@ Markdown starts with the title, link, author, duration, language and whether the
 automatically generated. With `--timestamps`, every line is `- [mm:ss](link to that moment) text`; reuse those
 links when citing.
 
+When the video has chapters in its description, the Markdown transcript is split under `### [mm:ss](link) Title`
+headings. Follow those chapters when summarizing or taking notes, and use them to find the part the user asks about.
+
 For very long videos (well over an hour), save with `--output <file>.md` and search or read the file in parts
-instead of loading everything at once.
+instead of loading everything at once; the chapter headings show where each part starts.
 
 ## Languages
 

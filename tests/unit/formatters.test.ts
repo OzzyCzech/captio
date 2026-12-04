@@ -145,6 +145,82 @@ describe("markdown", () => {
 	});
 });
 
+describe("chapters", () => {
+	const url = transcript.video.url;
+	const chaptered: Transcript = {
+		...transcript,
+		video: {
+			...transcript.video,
+			chapters: [
+				{ title: "Intro", start: 0 },
+				{ title: "Elephants", start: 3 },
+				{ title: "Silence", start: 6 },
+				{ title: "Outro", start: 8 },
+			],
+		},
+	};
+
+	test("markdown puts each chapter under a linked heading", () => {
+		expect(formatTranscript(chaptered, "markdown")).toEndWith(
+			[
+				"## Transcript",
+				"",
+				`### [00:00](${url}&t=0s) Intro`,
+				"",
+				"All right, so here we are",
+				"",
+				`### [00:03](${url}&t=3s) Elephants`,
+				"",
+				"in front of the elephants. Tom & Jerry say a --> b <i>",
+				"",
+				`### [00:06](${url}&t=6s) Silence`,
+				"",
+				`### [00:08](${url}&t=8s) Outro`,
+				"",
+				"and that's cool",
+			].join("\n"),
+		);
+	});
+
+	test("markdown with timestamps lists segments under the chapter headings", () => {
+		const markdown = formatTranscript(chaptered, "markdown", { timestamps: true, metadata: false });
+		expect(markdown.split("\n").slice(0, 6)).toEqual([
+			`### [00:00](${url}&t=0s) Intro`,
+			"",
+			`- [00:01](${url}&t=1s) All right, so here we are`,
+			"",
+			`### [00:03](${url}&t=3s) Elephants`,
+			"",
+		]);
+	});
+
+	test("markdown uses hours when a chapter starts after an hour", () => {
+		const long: Transcript = {
+			...chaptered,
+			video: {
+				...chaptered.video,
+				chapters: [...(chaptered.video.chapters ?? []), { title: "Encore", start: 3725 }],
+			},
+		};
+		const markdown = formatTranscript(long, "markdown", { metadata: false });
+		expect(markdown).toStartWith(`### [0:00:00](${url}&t=0s) Intro`);
+		expect(markdown).toEndWith(`### [1:02:05](${url}&t=3725s) Encore`);
+	});
+
+	test("markdown can leave the chapters out", () => {
+		expect(formatTranscript(chaptered, "markdown", { chapters: false })).toBe(
+			formatTranscript(transcript, "markdown"),
+		);
+	});
+
+	test("text, SRT and WebVTT ignore chapters; JSON includes them", () => {
+		for (const format of ["text", "srt", "vtt"] as const) {
+			expect(formatTranscript(chaptered, format)).toBe(formatTranscript(transcript, format));
+		}
+		expect(JSON.parse(formatTranscript(chaptered, "json")).video.chapters).toHaveLength(4);
+	});
+});
+
 describe("json", () => {
 	test("contains the complete transcript", () => {
 		expect(JSON.parse(formatTranscript(transcript, "json"))).toEqual(transcript);

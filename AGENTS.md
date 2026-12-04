@@ -37,7 +37,8 @@ src/
 │   ├── config.ts         every YouTube-specific constant (client version, URLs, markers)
 │   ├── video-id.ts       parseVideoId – URL/ID validation
 │   ├── client.ts         HTTP session, watch page → API key → player request, playability errors, metadata
-│   └── captions.ts       track extraction, original language, caption URL validation, json3/XML parsing, normalization
+│   ├── captions.ts       track extraction, original language, caption URL validation, json3/XML parsing, normalization
+│   └── chapters.ts       chapters from the video description, by YouTube's rules
 ├── formatters/           text, markdown, json, srt, vtt + shared paragraphs/time helpers
 └── cli/
     ├── index.ts          process wiring (argv, stdio, SIGINT, EPIPE, files) – the only runtime-specific code

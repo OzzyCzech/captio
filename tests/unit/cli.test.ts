@@ -131,6 +131,31 @@ describe("cli", () => {
 		expect(JSON.parse(json.stdout)).toMatchObject({ id: "jNQXAC9IVRw", duration: 19 });
 	});
 
+	test("--metadata lists chapters", async () => {
+		const fetch = youtube({ player: fixture("player-chapters.json") }).fetch;
+		const text = await cli(["aircAruvnKk", "--metadata"], { fetch });
+		expect(text.stdout).toContain(
+			"\n\nChapters:\n0:00 Introduction example\n1:07 Series preview\n",
+		);
+		const markdown = await cli(["aircAruvnKk", "--metadata", "-f", "md"], { fetch });
+		expect(markdown.stdout).toContain(
+			"\n\n## Chapters\n\n- [0:00](https://www.youtube.com/watch?v=aircAruvnKk&t=0s) Introduction example\n",
+		);
+		const json = await cli(["aircAruvnKk", "--metadata", "-f", "json"], { fetch });
+		expect(JSON.parse(json.stdout).chapters).toHaveLength(12);
+	});
+
+	test("markdown has chapter headings unless --no-chapters", async () => {
+		const fetch = youtube({ player: fixture("player-chapters.json") }).fetch;
+		const markdown = await cli(["aircAruvnKk", "-f", "md"], { fetch });
+		expect(markdown.stdout).toContain(
+			"## Transcript\n\n### [00:00](https://www.youtube.com/watch?v=aircAruvnKk&t=0s) Introduction example\n\n",
+		);
+		const plain = await cli(["aircAruvnKk", "-f", "md", "--no-chapters"], { fetch });
+		expect(plain.code).toBe(EXIT.OK);
+		expect(plain.stdout).not.toContain("###");
+	});
+
 	test("--output writes a file and infers the format from its extension", async () => {
 		const result = await cli(["jNQXAC9IVRw", "--output", "transcript.md"]);
 		expect(result).toMatchObject({ code: 0, stdout: "", stderr: "" });

@@ -1,0 +1,1027 @@
+{
+ "playabilityStatus": {
+  "status": "OK",
+  "playableInEmbed": true
+ },
+ "captions": {
+  "playerCaptionsTracklistRenderer": {
+   "captionTracks": [
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ar&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Arabic"
+       }
+      ]
+     },
+     "vssId": ".ar",
+     "languageCode": "ar",
+     "rtl": true,
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=bn&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Bangla"
+       }
+      ]
+     },
+     "vssId": ".bn",
+     "languageCode": "bn",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=zh&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Chinese"
+       }
+      ]
+     },
+     "vssId": ".zh",
+     "languageCode": "zh",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=zh-CN&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Chinese (China)"
+       }
+      ]
+     },
+     "vssId": ".zh-CN",
+     "languageCode": "zh-CN",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=zh-TW&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Chinese (Taiwan)"
+       }
+      ]
+     },
+     "vssId": ".zh-TW",
+     "languageCode": "zh-TW",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=cs&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Czech"
+       }
+      ]
+     },
+     "vssId": ".cs",
+     "languageCode": "cs",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=en&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "English"
+       }
+      ]
+     },
+     "vssId": ".en",
+     "languageCode": "en",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&kind=asr&lang=en&variant=gemini&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "English (auto-generated)"
+       }
+      ]
+     },
+     "vssId": "a.en",
+     "languageCode": "en",
+     "kind": "asr",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=fil&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Filipino"
+       }
+      ]
+     },
+     "vssId": ".fil",
+     "languageCode": "fil",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=fr&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "French"
+       }
+      ]
+     },
+     "vssId": ".fr",
+     "languageCode": "fr",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=de&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "German"
+       }
+      ]
+     },
+     "vssId": ".de",
+     "languageCode": "de",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=el&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Greek"
+       }
+      ]
+     },
+     "vssId": ".el",
+     "languageCode": "el",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=iw&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Hebrew"
+       }
+      ]
+     },
+     "vssId": ".iw",
+     "languageCode": "iw",
+     "rtl": true,
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=hi&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Hindi"
+       }
+      ]
+     },
+     "vssId": ".hi",
+     "languageCode": "hi",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=hu&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Hungarian"
+       }
+      ]
+     },
+     "vssId": ".hu",
+     "languageCode": "hu",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=it&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Italian"
+       }
+      ]
+     },
+     "vssId": ".it",
+     "languageCode": "it",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ja&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Japanese"
+       }
+      ]
+     },
+     "vssId": ".ja",
+     "languageCode": "ja",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ko&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Korean"
+       }
+      ]
+     },
+     "vssId": ".ko",
+     "languageCode": "ko",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=mr&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Marathi"
+       }
+      ]
+     },
+     "vssId": ".mr",
+     "languageCode": "mr",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=fa&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Persian"
+       }
+      ]
+     },
+     "vssId": ".fa",
+     "languageCode": "fa",
+     "rtl": true,
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=fa-IR&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Persian (Iran)"
+       }
+      ]
+     },
+     "vssId": ".fa-IR",
+     "languageCode": "fa-IR",
+     "rtl": true,
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=pl&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Polish"
+       }
+      ]
+     },
+     "vssId": ".pl",
+     "languageCode": "pl",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=pt&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Portuguese"
+       }
+      ]
+     },
+     "vssId": ".pt",
+     "languageCode": "pt",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=pt-BR&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Portuguese (Brazil)"
+       }
+      ]
+     },
+     "vssId": ".pt-BR",
+     "languageCode": "pt-BR",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ro&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Romanian"
+       }
+      ]
+     },
+     "vssId": ".ro",
+     "languageCode": "ro",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ru&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Russian"
+       }
+      ]
+     },
+     "vssId": ".ru",
+     "languageCode": "ru",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=es&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Spanish"
+       }
+      ]
+     },
+     "vssId": ".es",
+     "languageCode": "es",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=th&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Thai"
+       }
+      ]
+     },
+     "vssId": ".th",
+     "languageCode": "th",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=tr&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Turkish"
+       }
+      ]
+     },
+     "vssId": ".tr",
+     "languageCode": "tr",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=uk&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Ukrainian"
+       }
+      ]
+     },
+     "vssId": ".uk",
+     "languageCode": "uk",
+     "isTranslatable": true,
+     "trackName": ""
+    },
+    {
+     "baseUrl": "https://www.youtube.com/api/timedtext?v=aircAruvnKk&ei=SANITIZED&caps=asr&opi=0&xoaf=5&xowf=1&hl=en&ip=0.0.0.0&ipbits=0&expire=0&sparams=ip,ipbits,expire,v,ei,caps,opi,xoaf&signature=SANITIZED&key=yt8&lang=ur&fmt=srv3",
+     "name": {
+      "runs": [
+       {
+        "text": "Urdu"
+       }
+      ]
+     },
+     "vssId": ".ur",
+     "languageCode": "ur",
+     "rtl": true,
+     "isTranslatable": true,
+     "trackName": ""
+    }
+   ],
+   "audioTracks": [
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "fr.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "es.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "ar.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "de.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "hi.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "ru.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "th.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "en-US.4",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_OFF_RECOMMENDED"
+    },
+    {
+     "captionTrackIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      7
+     ],
+     "defaultCaptionTrackIndex": 6,
+     "hasDefaultTrack": true,
+     "audioTrackId": "uz.3",
+     "captionsInitialState": "CAPTIONS_INITIAL_STATE_ON_RECOMMENDED"
+    }
+   ],
+   "translationLanguages": [
+    {
+     "languageCode": "ar",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Arabic"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "zh-Hant",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Chinese (Traditional)"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "nl",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Dutch"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "en",
+     "languageName": {
+      "runs": [
+       {
+        "text": "English"
+       }
+      ]
+     },
+     "translationSourceTrackIndices": [
+      0
+     ]
+    },
+    {
+     "languageCode": "fr",
+     "languageName": {
+      "runs": [
+       {
+        "text": "French"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "de",
+     "languageName": {
+      "runs": [
+       {
+        "text": "German"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "hi",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Hindi"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "id",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Indonesian"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "it",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Italian"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "ja",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Japanese"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "ko",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Korean"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "pt",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Portuguese"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "ru",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Russian"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "es",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Spanish"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "th",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Thai"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "tr",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Turkish"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "uk",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Ukrainian"
+       }
+      ]
+     }
+    },
+    {
+     "languageCode": "vi",
+     "languageName": {
+      "runs": [
+       {
+        "text": "Vietnamese"
+       }
+      ]
+     }
+    }
+   ],
+   "defaultAudioTrackIndex": 7,
+   "defaultTranslationSourceTrackIndices": [
+    6
+   ]
+  }
+ },
+ "videoDetails": {
+  "videoId": "aircAruvnKk",
+  "title": "But what is a neural network? | Deep learning chapter 1",
+  "lengthSeconds": "1120",
+  "channelId": "UCYO_jab_esuFRV4b17AJtAw",
+  "shortDescription": "What are the neurons, why are there layers, and what is the math underlying it?\nHelp fund future projects: https://www.patreon.com/3blue1brown\nWritten/interactive form of this series: https://www.3blue1brown.com/topics/neural-networks\n\nAdditional funding for this project was provided by Amplify Partners\n\nFor those who want to learn more, I highly recommend the book by Michael Nielsen that introduces neural networks and deep learning: https://goo.gl/Zmczdy\n\nThere are two neat things about this book.  First, it's available for free, so consider joining me in making a donation to Nielsen if you get something out of it.  And second, it's centered around walking through some code and data, which you can download yourself, and which covers the same example that I introduced in this video.  Yay for active learning!\nhttps://github.com/mnielsen/neural-networks-and-deep-learning\n\nI also highly recommend Chris Olah's blog: http://colah.github.io/\n\nFor more videos, Welch Labs also has some great series on machine learning: \nhttps://youtu.be/i8D90DkCLhI\nhttps://youtu.be/bxe2T-V8XRs\n\nFor those of you looking to go *even* deeper, check out the text \"Deep Learning\" by Goodfellow, Bengio, and Courville.  \n\nAlso, the publication Distill is just utterly beautiful: https://distill.pub/\n\nLion photo by Kevin Pluck\n\nЗвуковая дорожка на русском языке: Влад Бурмистров.\n\nThanks to these viewers for their contributions to translations\nGerman: @fpgro\nHebrew: Omer Tuchfeld\nHungarian: Máté Kaszap\nItalian: @teobucci, Teo Bucci\n\n-----------------\nTimeline: \n0:00 - Introduction example\n1:07 - Series preview\n2:42 - What are neurons?\n3:35 - Introducing layers\n5:31 - Why layers?\n8:38 - Edge detection example\n11:34 - Counting weights and biases\n12:30 - How learning relates\n13:26 - Notation and linear algebra\n15:17 - Recap\n16:27 - Some final words\n17:03 - ReLU vs Sigmoid\n\nCorrection 14:45 - The final index on the bias vector should be \"k\"\n\n------------------\nAnimations largely made using manim, a scrappy open source python library.  https://github.com/3b1b/manim\n\nIf you want to check it out, I feel compelled to warn you that it's not the most well-documented tool, and has many other quirks you might expect in a library someone wrote with only their own use in mind.\n\nMusic by Vincent Rubinetti.\nDownload the music on Bandcamp:\nhttps://vincerubinetti.bandcamp.com/album/the-music-of-3blue1brown\n\nStream the music on Spotify:\nhttps://open.spotify.com/album/1dVyjwS8FBqXhRunaG5W5u\n\nIf you want to contribute translated subtitles or to help review those that have already been made by others and need approval, you can click the gear icon in the video and go to subtitles/cc, then \"add subtitles/cc\".  I really appreciate those who do this, as it helps make the lessons accessible to more people.\n------------------\n\n3blue1brown is a channel about animating math, in all senses of the word animate.  And you know the drill with YouTube, if you want to stay posted on new videos, subscribe, and click the bell to receive notifications (if you're into that).\n\nIf you are new to this channel and want to see more, a good place to start is this playlist: http://3b1b.co/recommended\n\nVarious social media stuffs:\nWebsite: https://www.3blue1brown.com\nTwitter: https://twitter.com/3Blue1Brown\nPatreon: https://patreon.com/3blue1brown\nFacebook: https://www.facebook.com/3blue1brown\nReddit: https://www.reddit.com/r/3Blue1Brown",
+  "thumbnail": {
+   "thumbnails": [
+    {
+     "url": "https://i.ytimg.com/vi_webp/aircAruvnKk/default.webp",
+     "width": 120,
+     "height": 90
+    },
+    {
+     "url": "https://i.ytimg.com/vi_webp/aircAruvnKk/mqdefault.webp",
+     "width": 320,
+     "height": 180
+    },
+    {
+     "url": "https://i.ytimg.com/vi_webp/aircAruvnKk/hqdefault.webp",
+     "width": 480,
+     "height": 360
+    },
+    {
+     "url": "https://i.ytimg.com/vi_webp/aircAruvnKk/sddefault.webp",
+     "width": 640,
+     "height": 480
+    }
+   ]
+  },
+  "author": "3Blue1Brown",
+  "isLiveContent": false
+ }
+}

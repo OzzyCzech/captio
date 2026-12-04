@@ -1,5 +1,6 @@
 import { CaptioError, type CaptioErrorCode } from "../errors.js";
 import type { RequestOptions, VideoMetadata } from "../types.js";
+import { parseChapters } from "./chapters.js";
 import {
 	API_KEY_PATTERN,
 	CONSENT_FORM_MARKER,
@@ -194,7 +195,11 @@ export function extractMetadata(videoId: string, player: PlayerResponse): VideoM
 		metadata.duration = duration;
 	}
 	if (thumbnail !== undefined) metadata.thumbnail = thumbnail;
-	if (description !== undefined) metadata.description = description;
+	if (description !== undefined) {
+		metadata.description = description;
+		const chapters = parseChapters(description, metadata.duration);
+		if (chapters !== undefined) metadata.chapters = chapters;
+	}
 	return metadata;
 }
 

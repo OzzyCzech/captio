@@ -30,6 +30,18 @@ export interface VideoMetadata {
 	/** URL of the largest available thumbnail. */
 	thumbnail?: string;
 	description?: string;
+	/**
+	 * Chapters the creator listed in the description, by YouTube's rules: the first at 0:00,
+	 * at least three, each at least 10 seconds long. Omitted when the description has none.
+	 */
+	chapters?: Chapter[];
+}
+
+/** A chapter from the video description. */
+export interface Chapter {
+	title: string;
+	/** Start of the chapter in seconds from the start of the video. */
+	start: number;
 }
 
 /** A caption track available for a video. */
@@ -101,4 +113,6 @@ export interface FormatOptions {
 	timestamps?: boolean;
 	/** Markdown: include the title and video details header. Default: true. */
 	metadata?: boolean;
+	/** Markdown: split the transcript under the video's chapter headings, when it has chapters. Default: true. */
+	chapters?: boolean;
 }

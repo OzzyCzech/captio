@@ -92,7 +92,7 @@ captio "YOUTUBE_URL"                        # plain text in the original languag
 captio "VIDEO_ID"                           # a bare 11-character video ID works too
 captio "URL" --lang en                      # a specific language
 captio "URL" --lang cs,en                   # ordered preferences: Czech, otherwise English
-captio "URL" --format markdown              # Markdown with title, author, language…
+captio "URL" --format markdown              # Markdown with title, author, language… and chapters
 captio "URL" --format json                  # complete structured transcript
 captio "URL" --format srt                   # SubRip subtitles
 captio "URL" --format vtt                   # WebVTT subtitles
@@ -111,6 +111,7 @@ echo "URL" | captio                         # read the URL from standard input
 | `-f, --format <fmt>`   | `text` (default), `markdown`, `json`, `srt`, `vtt`            |
 | `-t, --timestamps`     | Timestamps in text and Markdown output                        |
 | `--no-header`          | Markdown without the video details header                     |
+| `--no-chapters`        | Markdown without the video's chapter headings                 |
 | `-g, --generated-only` | Only use automatically generated captions                     |
 | `--prefer-generated`   | Prefer automatic captions over manual ones                    |
 | `--translate <code>`   | Translate into a language using YouTube's machine translation |
@@ -209,6 +210,7 @@ interface TranscriptOptions {
 interface FormatOptions {
 	timestamps?: boolean; // text and markdown: one timestamped line per segment
 	metadata?: boolean; // markdown: include the header (default true)
+	chapters?: boolean; // markdown: chapter headings, when the video has chapters (default true)
 }
 ```
 
@@ -253,6 +255,12 @@ interface VideoMetadata {
 	duration?: number; // seconds
 	thumbnail?: string;
 	description?: string;
+	chapters?: Chapter[]; // from the description, see Chapters below
+}
+
+interface Chapter {
+	title: string;
+	start: number; // seconds from the start of the video
 }
 ```
 
@@ -328,6 +336,28 @@ Text is normalized but never rewritten or summarized. Paragraphs break on speake
 or more, and at sentence ends once a paragraph is long. A cue that repeats the previous text at the same start time
 (an artifact of animated captions) is dropped; identical text at any other time is kept, because people do repeat
 themselves and automatic captions overlap all the time.
+
+### Chapters
+
+When the creator lists chapters in the video description, Captio reads them by the rules YouTube uses to show them:
+lines starting with a timestamp (`0:00`, `12:30` or `1:02:03`), the first at `0:00`, at least three, in ascending
+order and each at least 10 seconds long. A description that does not meet them has no chapters; timestamps in prose
+are never taken for chapters. YouTube's automatically generated chapters are not in the description and are not
+supported.
+
+Markdown then puts each chapter under a heading that links to its start, and paragraphs never cross a chapter
+boundary (`--no-chapters` or `chapters: false` turns this off). JSON and `--metadata` include the `chapters` list.
+Text, SRT and WebVTT are unchanged.
+
+```markdown
+## Transcript
+
+### [00:00](https://www.youtube.com/watch?v=aircAruvnKk&t=0s) Introduction example
+
+This is a 3. It's sloppily written and rendered at an extremely low resolution of 28x28 pixels…
+
+### [01:07](https://www.youtube.com/watch?v=aircAruvnKk&t=67s) Series preview
+```
 
 ## 🌍 Language selection
 

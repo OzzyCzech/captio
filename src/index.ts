@@ -7,6 +7,7 @@ export {
 export { formatTranscript, TRANSCRIPT_FORMATS } from "./formatters/index.js";
 export { getText, getTranscript, getVideoMetadata, listTranscripts } from "./transcript.js";
 export type {
+	Chapter,
 	FormatOptions,
 	RequestOptions,
 	Transcript,
