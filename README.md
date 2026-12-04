@@ -351,18 +351,46 @@ captio "URL" --format markdown --timestamps | claude -p "Where does the speaker 
 
 ### Claude Code plugin
 
-This repository is also a Claude Code plugin with a `captio` skill. Claude then fetches the transcript on its own
-whenever you share a YouTube link and ask about the video, or when you run `/captio:captio <url> [task]`:
+This repository is also a [Claude Code](https://claude.com/product/claude-code) plugin. Its `captio` skill lets Claude read
+YouTube videos: share a link, ask a question, and Claude fetches the transcript itself and answers from it. The skill
+runs `npx -y @ozzyczech/captio@latest`, so the only requirement is Node.js 22 or later; you do not install Captio
+separately.
+
+**Install** – type in Claude Code:
 
 ```text
 /plugin marketplace add OzzyCzech/captio
 /plugin install captio@captio
 ```
 
-Claude Code 2.1.275 or later does both in one step: `/plugin install captio --marketplace OzzyCzech/captio`.
+Claude Code 2.1.275 or later does both in one step: `/plugin install captio --marketplace OzzyCzech/captio`. Then
+start a new session.
 
-The skill runs `npx -y @ozzyczech/captio@latest`, so it needs Node.js 22 or later but no separate install. Other agents that
-support skills in the `SKILL.md` format can use [`skills/captio/SKILL.md`](skills/captio/SKILL.md) as it is.
+**Use** – paste a YouTube link and say what you want:
+
+```text
+Summarize https://youtu.be/jNQXAC9IVRw in five bullet points.
+Where does the speaker in https://www.youtube.com/watch?v=VIDEO_ID talk about pricing? Cite timestamps.
+Save the Czech subtitles of https://youtu.be/VIDEO_ID as subtitles.srt.
+Which caption languages does https://youtu.be/VIDEO_ID have?
+```
+
+To call the skill explicitly, use `/captio:captio <url-or-id> [what to do]`, for example
+`/captio:captio https://youtu.be/jNQXAC9IVRw summarize in one sentence`.
+
+Claude picks the output for the task (Markdown, timestamped links for citations, SRT or WebVTT files), answers only
+from the captions, and tells you when a video has none. The skill allows its own `npx` command, so Claude does not ask
+for permission before each run.
+
+**Update or remove** – in a terminal:
+
+```bash
+claude plugin update captio@captio     # takes effect after a restart
+claude plugin uninstall captio@captio
+```
+
+**Without the plugin** – copy [`skills/captio`](skills/captio) to `~/.claude/skills/` and Claude Code loads it as
+`/captio`. Other agents that support skills in the `SKILL.md` format can use the same folder.
 
 ### Other agents
 
@@ -464,6 +492,10 @@ publish within two days of creating the configuration; alternatively publish the
 `npm publish --access public` and configure trusted publishing afterwards.
 
 The release archives contain a single `captio` binary each, plus `SHA256SUMS`, ready for a Homebrew tap.
+
+The Claude Code plugin needs no separate publishing: Claude Code installs it straight from this repository's default
+branch. People who already have it installed get skill changes only when the version in `.claude-plugin/plugin.json`
+changes, which `npm version` does.
 
 ## 📜 License and attribution
 
