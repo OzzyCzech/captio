@@ -5,16 +5,18 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-04
+
 ### Added
 
+- Chapters from the video description, by YouTube's rules (first at 0:00, at least three, each at least 10 seconds):
+  `VideoMetadata.chapters`, chapter headings in Markdown (`--no-chapters` or `chapters: false` to turn them off) and
+  a chapter list in `--metadata`.
 - Claude Code plugin with a `captio` skill: Claude fetches transcripts through the CLI when you share a YouTube link
   (`/plugin marketplace add OzzyCzech/captio`, then `/plugin install captio@captio`).
 - Captio icon in `brand/`, used in the README and as the Claude Code plugin icon.
 - Homebrew tap for the standalone executable on macOS and Linux: `brew install ozzyczech/tap/captio`. Each release
   updates the formula.
-- Chapters from the video description, by YouTube's rules (first at 0:00, at least three, each at least 10 seconds):
-  `VideoMetadata.chapters`, chapter headings in Markdown (`--no-chapters` or `chapters: false` to turn them off) and
-  a chapter list in `--metadata`.
 
 ### Fixed
 
@@ -47,6 +49,7 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/captio/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/OzzyCzech/captio/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/OzzyCzech/captio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/OzzyCzech/captio/compare/e71bf8f...v0.1.1
 [0.1.0]: https://www.npmjs.com/package/@ozzyczech/captio/v/0.1.0
