@@ -77,5 +77,47 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Compile all targets
         run: bun run compile:all
-      - name: Run the Linux x64 binary
-        run: ./dist/bin/captio-linux-x64 --version
+      - uses: actions/upload-artifact@v7
+        with:
+          name: binaries
+          path: dist/bin/
+          retention-days: 1
+
+  binaries:
+    name: Binary on ${{ matrix.target }}
+    needs: compile
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: darwin-arm64, os: macos-latest }
+          - { target: darwin-x64, os: macos-15-intel }
+          - { target: linux-arm64, os: ubuntu-24.04-arm }
+          - { target: linux-x64, os: ubuntu-latest }
+          - { target: windows-x64, os: windows-latest }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: package.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: binaries
+          path: bin
+      # The binaries are cross-compiled on Linux, as in the release; run each on its own OS and CPU.
+      - name: Run the binary
+        shell: bash
+        run: |
+          bin=bin/captio-${{ matrix.target }}
+          if [ -f "$bin.exe" ]; then bin="$bin.exe"; fi
+          chmod +x "$bin"
+          expected=$(node -p 'require("./package.json").version')
+          actual=$("$bin" --version | tr -d '\r')
+          echo "captio --version: $actual"
+          test "$actual" = "$expected"
+          "$bin" --help > /dev/null
+          code=0
+          "$bin" "https://example.com/" 2> /dev/null || code=$?
+          echo "exit code for a non-YouTube URL: $code"
+          test "$code" = 2
