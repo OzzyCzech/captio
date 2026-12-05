@@ -5,6 +5,8 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-05
+
 ### Changed
 
 - The Claude Code skill runs the CLI version it was released with (`npx -y @ozzyczech/captio@<version>`) instead of
@@ -54,7 +56,8 @@ Published as `@ozzyczech/captio`; npm rejected the unscoped name.
 - `captio` CLI with stdin input, file output, track listing, metadata, verbose mode and meaningful exit codes.
 - Standalone executables for macOS and Linux (x64, arm64) and Windows (x64) via `bun build --compile`.
 
-[Unreleased]: https://github.com/OzzyCzech/captio/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/OzzyCzech/captio/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/OzzyCzech/captio/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/OzzyCzech/captio/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/OzzyCzech/captio/compare/e71bf8f...v0.1.1
 [0.1.0]: https://www.npmjs.com/package/@ozzyczech/captio/v/0.1.0
