@@ -1,11 +1,12 @@
 /**
- * Writes the version from package.json into src/version.ts and the Claude Code plugin manifest.
+ * Writes the version from package.json into src/version.ts, the Claude Code plugin manifest and the npx command
+ * of the skill.
  * Runs automatically from the npm `version` lifecycle script (`npm version patch`).
  */
 import { readFileSync, writeFileSync } from "node:fs";
 
 const root = new URL("../", import.meta.url);
-const { version } = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
+const { name, version } = JSON.parse(readFileSync(new URL("package.json", root), "utf8"));
 
 writeFileSync(
 	new URL("src/version.ts", root),
@@ -22,3 +23,13 @@ if (updated === manifest && JSON.parse(manifest).version !== version) {
 }
 writeFileSync(plugin, updated);
 console.log(`.claude-plugin/plugin.json → ${version}`);
+
+// The skill runs this exact version: npx caches a tag such as @latest as a semver range of the version it first
+// installed, so after a minor release it kept running the old CLI.
+const skill = new URL("skills/captio/SKILL.md", root);
+const instructions = readFileSync(skill, "utf8");
+const spec = new RegExp(`(${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}@)[\\w.-]+`, "g");
+if (instructions.match(spec) === null)
+	throw new Error(`skills/captio/SKILL.md never runs ${name}@<version>`);
+writeFileSync(skill, instructions.replace(spec, `$1${version}`));
+console.log(`skills/captio/SKILL.md → ${name}@${version}`);

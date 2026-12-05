@@ -5,6 +5,11 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
+### Changed
+
+- The Claude Code skill runs the CLI version it was released with (`npx -y @ozzyczech/captio@<version>`) instead of
+  `@latest`. npx could keep running a cached older version after a release; updating the plugin now updates the CLI.
+
 ## [0.2.0] - 2026-12-04
 
 ### Added

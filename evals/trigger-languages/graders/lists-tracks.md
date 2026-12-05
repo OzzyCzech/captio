@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Bash
-input_match: 'captio@latest.*--list'
+input_match: 'captio@\d+\.\d+\.\d+ .*--list'
 ---

@@ -7,17 +7,18 @@ description: >-
   for a transcript, subtitles or caption languages. Prefer it over yt-dlp, fetching the watch page or guessing from
   the title. It does not transcribe audio: a video without captions has no transcript.
 argument-hint: "<youtube-url-or-id> [what to do with it]"
-allowed-tools: Bash(npx -y @ozzyczech/captio@latest:*)
+allowed-tools: Bash(npx -y @ozzyczech/captio@0.2.0:*)
 ---
 
 # Captio: YouTube transcripts
 
 Arguments (empty when the skill was triggered by a YouTube link in the conversation): $ARGUMENTS
 
-Run the Captio CLI through npx, always with `@latest` (YouTube changes often and fixes ship as new versions):
+Run the Captio CLI through npx with exactly this version, the one these instructions describe (updating the plugin
+updates it):
 
 ```bash
-npx -y @ozzyczech/captio@latest "<url-or-id>" --format markdown
+npx -y @ozzyczech/captio@0.2.0 "<url-or-id>" --format markdown
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
@@ -62,7 +63,7 @@ Errors go to stderr as `captio: <message> [CODE]`. React to the exit code:
 - **4** Blocked by YouTube (bot check, rate limit, PO token, consent): tell the user. Do not retry in a loop; it
   usually needs time or another network.
 - **5** Network error or timeout: retry once.
-- **6** YouTube's API changed: tell the user; a newer Captio version may be needed.
+- **6** YouTube's API changed: tell the user; a newer version of the Captio plugin may be needed.
 
 ## Faithfulness
 

@@ -396,8 +396,8 @@ captio "URL" --format markdown --timestamps | claude -p "Where does the speaker 
 
 This repository is also a [Claude Code](https://claude.com/product/claude-code) plugin. Its `captio` skill lets Claude read
 YouTube videos: share a link, ask a question, and Claude fetches the transcript itself and answers from it. The skill
-runs `npx -y @ozzyczech/captio@latest`, so the only requirement is Node.js 22 or later; you do not install Captio
-separately.
+runs `npx -y @ozzyczech/captio@<version>` with the CLI version it was released with, so the only requirement is
+Node.js 22 or later; you do not install Captio separately, and updating the plugin updates the CLI.
 
 **Install** – type in Claude Code:
 

@@ -22,7 +22,11 @@ describe("package", () => {
 		expect(marketplace.plugins.map((entry: { name: string }) => entry.name)).toEqual([plugin.name]);
 		const skill = readFileSync(join(root, "skills/captio/SKILL.md"), "utf8");
 		expect(skill).toStartWith("---\nname: captio\n");
-		expect(skill).toContain(`npx -y ${pkg.name}@latest`);
+		const runs = [...skill.matchAll(new RegExp(`${pkg.name}@([\\w.-]+)`, "g"))].map(
+			(match) => match[1],
+		);
+		expect(runs).toEqual([pkg.version, pkg.version]);
+		expect(skill).toContain(`allowed-tools: Bash(npx -y ${pkg.name}@${pkg.version}:*)`);
 	});
 
 	test("exports the documented API", () => {
