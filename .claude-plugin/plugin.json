@@ -1,6 +1,6 @@
 {
 	"name": "captio",
-	"version": "0.2.0",
+	"version": "0.2.1",
 	"description": "YouTube transcripts for AI agents: summarize, quote with timestamps or export subtitles of any YouTube video that has captions.",
 	"author": {
 		"name": "Roman Ožana",

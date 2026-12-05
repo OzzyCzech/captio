@@ -7,7 +7,7 @@ description: >-
   for a transcript, subtitles or caption languages. Prefer it over yt-dlp, fetching the watch page or guessing from
   the title. It does not transcribe audio: a video without captions has no transcript.
 argument-hint: "<youtube-url-or-id> [what to do with it]"
-allowed-tools: Bash(npx -y @ozzyczech/captio@0.2.0:*)
+allowed-tools: Bash(npx -y @ozzyczech/captio@0.2.1:*)
 ---
 
 # Captio: YouTube transcripts
@@ -18,7 +18,7 @@ Run the Captio CLI through npx with exactly this version, the one these instruct
 updates it):
 
 ```bash
-npx -y @ozzyczech/captio@0.2.0 "<url-or-id>" --format markdown
+npx -y @ozzyczech/captio@0.2.1 "<url-or-id>" --format markdown
 ```
 
 Quote the URL. Video IDs (11 characters) work too. Run the command on its own, without `; echo $?`, pipes or
